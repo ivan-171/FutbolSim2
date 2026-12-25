@@ -26,3 +26,7 @@ QA: motor 142/142, cuatro tamaños; en dos móviles emulados se jugó un partido
 ## 1.6
 Rediseño de composición real: portada editorial de temporada, número grande, marcador de Primera/Segunda/Copa, último campeón, un único objetivo siguiente. Fuentes Barlow Condensed e IBM Plex Sans incluidas localmente con licencia OFL; jerarquía tipográfica deportiva y tablas con separadores, sin imágenes nuevas ni dependencias de red. Conserva navegación y lógica.
 QA: 142/142 motor, cuatro tamaños, fuentes locales cargadas y disponibles offline, temporada completa y restauración en navegador, partido de Liga/Copa y navegación entre divisiones.
+
+## 1.7
+Mesa de fichajes: Ofertas, Negociar y Movimientos separados; filtros por jugador/club y capacidad de aceptar, selección de vendedor/comprador/jugador conservada al actualizar, estado cerrado claro y draft/reglas plegables. Diseño tipográfico y cifras con jerarquía, sin duplicar formularios a la vista. No cambia la lógica económica.
+QA: 142/142 motor, cuatro tamaños; mercado cerrado, apertura, búsqueda, persistencia de selección, mercado automático y retorno a T2.

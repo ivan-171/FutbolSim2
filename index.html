@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="FutbolSim 2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>FutbolSim 2 · 1.6</title>
+<title>FutbolSim 2 · 1.7</title>
 <style>
 :root{
  --bg:#08101d;--panel:#111c31;--panel2:#16243d;--line:#273a5d;--text:#f4f7ff;--muted:#91a5c5;
@@ -654,12 +654,36 @@ header{background:#121811;border-bottom:1px solid #495748}
 #players .playerrow.fs2-readonly>.fs2-player-rating{font-family:FS-Display,sans-serif;font-size:29px;}
 .fs2-range-summary strong{font-family:FS-Display,sans-serif;font-size:23px}
 @media(max-width:350px){.brand{font-size:23px}.brand small{font-size:9px}.fs2-issue-front{grid-template-columns:60px minmax(0,1fr);gap:9px}.fs2-issue-front>strong{font-size:73px}.fs2-issue-front h2{font-size:25px}}
+/* FS2 1.7 — transfer desk, compact panels */
+.fs2-market-state{background:#eadfb4;color:#20291e;padding:10px 12px;border-bottom:3px solid #b69046;font-family:FS-Display,sans-serif;font-size:23px;margin-bottom:10px;}
+#fs2-draft-detail,#fs2-market-rules{border-bottom:1px solid #536449;margin-bottom:8px;padding:5px 0}
+#fs2-draft-detail summary,#fs2-market-rules summary{cursor:pointer;min-height:44px;display:list-item;padding:12px 3px;color:#eadfb4;font-weight:700}
+.fs2-market-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid #536449;margin:12px 0 0}
+.fs2-market-tabs .btn{background:transparent!important;border:0;color:#b5c3af;min-height:45px;padding:4px;}
+.fs2-market-tabs .btn[aria-pressed=true]{color:#eadfb4;border-bottom:3px solid #eadfb4}
+#market [data-fs2-market-pane][hidden],#offerList .transfer[hidden]{display:none!important}
+#market .marketSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:6px 0 10px;border-top:1px solid #536449}
+#market .marketMetric{padding:9px 5px;background:transparent;border:0;border-bottom:1px solid #536449;border-radius:0;}
+#market .marketMetric:nth-child(odd){border-right:1px solid #536449}
+#market .marketMetric b{font-family:FS-Display,sans-serif;font-size:28px;color:#eadfb4}
+#market .marketMetric span{font-size:10px;color:#c5d6c3}
+#market .marketRule,#market .marketMemory,#market .draftPanel{border-radius:0;background:#1a2a1d;border-color:#536449;}
+#market .transfer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;background:transparent;border:0;border-bottom:1px solid #536449;padding:11px 0;margin:0;}
+#market .transfer>div{margin:0;min-width:0;}
+#market .transfer>.transferPlayer{grid-column:1/-1}
+#market .transfer>.marketActions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+#market .transfer>div:nth-child(3){text-align:right;font-family:FS-Display,sans-serif;font-size:25px;color:#eadfb4}
+#market .transfer>div:nth-child(3) .tiny{font-family:FS-Text,sans-serif;font-size:10px;}
+#market .playerIcon{background:#eadfb4;color:#20291e;border-radius:0;min-width:40px;font-family:FS-Display;font-size:16px}
+.fs2-market-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,115px);gap:6px;margin-bottom:7px}
+.fs2-market-filter input,.fs2-market-filter select{min-width:0;width:100%;margin:0;font-size:14px!important}
+#fs2-offer-count{margin-bottom:6px}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.6</small></div>
+ <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.7</small></div>
  <div class="headstats"><div class="hstat">Temporada <b id="hSeason">1</b></div><div class="hstat">Fase <b id="hPhase">Preparación</b></div><div class="hstat">Modo <b id="hMode">Valoraciones</b></div><div class="hstat">Autosave <b id="autosaveState">—</b></div></div>
 </header>
 <main>
@@ -791,8 +815,8 @@ header{background:#121811;border-bottom:1px solid #495748}
 </div>
 
 <div id="market" class="view">
- <div class="hero"><div><h1>Mercado entre temporadas</h1><p>Configura la lógica del mercado o deja a la IA resolver el verano.</p></div><div class="actions"><button class="btn warn" id="generateOffers">Nuevas propuestas</button><button class="btn primary" id="autoMarket">Mercado automático</button><button class="btn good" id="closeMarket">Cerrar mercado e iniciar temporada</button></div></div>
- <div id="draftPanel" class="draftPanel" style="display:none"></div>
+ <div class="hero"><div><h1>Mercado de fichajes</h1><p>Haz tus ofertas o deja que los clubes negocien por su cuenta.</p></div><div class="actions"><button class="btn warn" id="generateOffers">Nuevas propuestas</button><button class="btn primary" id="autoMarket">Mercado automático</button><button class="btn good" id="closeMarket">Cerrar mercado e iniciar temporada</button></div></div>
+ <div id="fs2-market-state" class="fs2-market-state"></div><details id="fs2-draft-detail"><summary>Draft de la temporada</summary><div id="draftPanel" class="draftPanel" style="display:none"></div></details><details id="fs2-market-rules"><summary>Reglas y modo de mercado</summary>
  <div class="marketRules">
    <button class="marketRule active" type="button" data-market-mode="coherent"><b>🧠 Coherente</b><span>Clubes fichan según nivel, necesidades, presupuesto, ascensos y descensos.</span></button>
    <button class="marketRule" type="button" data-market-mode="chaos"><b>🎲 Caos</b><span>Operaciones imprevisibles, pero con diversidad para evitar monopolios.</span></button>
@@ -801,10 +825,10 @@ header{background:#121811;border-bottom:1px solid #495748}
  </div>
  <div id="marketMemory" class="marketMemory">El historial corto de propuestas aparecerá aquí.</div>
  <div id="marketBalanceSummary" class="marketMemory">Economía y equilibrio del mercado aparecerán aquí.</div>
- <div class="marketSummary"><div class="marketMetric"><span>Propuestas</span><b id="marketOfferCount">0</b></div><div class="marketMetric"><span>Traspasos cerrados</span><b id="marketDoneCount">0</b></div><div class="marketMetric"><span>Gasto total</span><b id="marketSpend">0M</b></div><div class="marketMetric"><span>Temporada siguiente</span><b id="marketNextSeason">—</b></div></div>
- <div class="grid g2">
-  <div class="card"><h3>Propuestas pendientes</h3><div id="offerList"></div></div>
-  <div class="card"><h3>Proponer traspaso</h3>
+ </details><div class="marketSummary"><div class="marketMetric"><span>Propuestas</span><b id="marketOfferCount">0</b></div><div class="marketMetric"><span>Traspasos cerrados</span><b id="marketDoneCount">0</b></div><div class="marketMetric"><span>Gasto total</span><b id="marketSpend">0M</b></div><div class="marketMetric"><span>Temporada siguiente</span><b id="marketNextSeason">—</b></div></div>
+ <div class="fs2-market-tabs" role="group" aria-label="Sección del mercado"><button class="btn" type="button" data-fs2-market="offers" aria-pressed="true">Ofertas</button><button class="btn" type="button" data-fs2-market="manual" aria-pressed="false">Negociar</button><button class="btn" type="button" data-fs2-market="log" aria-pressed="false">Movimientos</button></div><div class="grid g2">
+  <div class="card" data-fs2-market-pane="offers"><h3>Propuestas pendientes</h3><div class="fs2-market-filter"><input id="fs2-offer-search" placeholder="Jugador o club" aria-label="Buscar oferta"><select id="fs2-offer-fit" aria-label="Filtrar capacidad"><option value="">Todas</option><option value="yes">Aceptables</option><option value="no">Bloqueadas</option></select></div><div id="fs2-offer-count" class="muted small"></div><div id="offerList"></div></div>
+  <div class="card" data-fs2-market-pane="manual" hidden><h3>Proponer traspaso</h3>
    <label>Club vendedor<select id="sellerSelect"></select></label><div style="height:8px"></div>
    <label>Jugador<select id="marketPlayerSelect"></select></label><div style="height:8px"></div>
    <label>Club comprador<select id="buyerSelect"></select></label><div style="height:8px"></div>
@@ -813,7 +837,7 @@ header{background:#121811;border-bottom:1px solid #495748}
    <div class="muted tiny" style="margin-top:8px">Las propuestas manuales siguen necesitando tu aprobación. El mercado automático usa el modo seleccionado arriba.</div>
   </div>
  </div>
- <div class="card" style="margin-top:14px"><h3>Movimientos de este verano</h3><div id="transferLog"></div><div id="autoMarketLog" class="autoMarketLog" style="display:none"></div></div>
+ <div class="card" data-fs2-market-pane="log" hidden><h3>Movimientos de este verano</h3><div id="transferLog"></div><div id="autoMarketLog" class="autoMarketLog" style="display:none"></div></div>
 </div>
 
 <div id="history" class="view">
@@ -3170,6 +3194,20 @@ function fs2Programme(){
  const meter=$('#fs2-issue-meter');meter.replaceChildren();for(const [key,value] of [['PRIMERA',divisionRound('d1')+'/'+divisionSchedule('d1').length],['SEGUNDA',divisionRound('d2')+'/'+divisionSchedule('d2').length],['COPA',w.season.cup.finished?'FINAL':cupRoundName(w.season.cup.currentPairs.length*2)]]){const e=document.createElement('span'),b=document.createElement('b');e.textContent=key;b.textContent=value;e.appendChild(b);meter.appendChild(e)}
 }
 
+let fs2MarketPane='offers';
+function fs2MarketFilter(){const q=fs2Fold($('#fs2-offer-search').value),fit=$('#fs2-offer-fit').value;let n=0,all=$$('#offerList .transfer');all.forEach(el=>{const can=!el.querySelector('.ac')?.disabled;el.hidden=!(fs2Fold(el.textContent).includes(q)&&(!fit||(fit==='yes'?can:!can)));if(!el.hidden)n++});$('#fs2-offer-count').textContent=all.length?n+' de '+all.length+' ofertas':'';}
+function fs2MarketShow(pane){fs2MarketPane=pane;$$('[data-fs2-market]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.fs2Market===pane)));$$('[data-fs2-market-pane]').forEach(x=>x.hidden=x.dataset.fs2MarketPane!==pane);}
+$$('[data-fs2-market]').forEach(x=>x.addEventListener('click',()=>fs2MarketShow(x.dataset.fs2Market)));
+$('#fs2-offer-search').addEventListener('input',fs2MarketFilter);$('#fs2-offer-fit').addEventListener('change',fs2MarketFilter);
+const fs2OldMarket=renderMarket;renderMarket=function(){
+ const old={seller:$('#sellerSelect').value,buyer:$('#buyerSelect').value,player:$('#marketPlayerSelect').value};
+ fs2OldMarket();const open=!!world&&world.phase==='market';$('#fs2-market-state').textContent=open?'VERANO · T'+world.season.no+' → T'+(world.season.no+1):'MERCADO CERRADO · completa Liga y Copa';
+ $('#generateOffers').disabled=!open;$('#proposeTransfer').disabled=!open;$('#fs2-draft-detail').hidden=!open;$('#fs2-market-rules').hidden=!open;
+ if(!open){$('#marketOfferCount').textContent='0';$('#marketDoneCount').textContent='0';$('#marketSpend').textContent='0M';$('#marketNextSeason').textContent='—'}
+ else{for(const [id,value] of [['sellerSelect',old.seller],['buyerSelect',old.buyer]]){const el=$('#'+id);if([...el.options].some(o=>o.value===value))el.value=value}renderMarketPlayers();const pl=$('#marketPlayerSelect');if([...pl.options].some(o=>o.value===old.player))pl.value=old.player;renderMarketValuation()}
+ fs2MarketFilter();fs2MarketShow(fs2MarketPane);
+};
+
 let fs2BootReady=false;
 function fs2HomeSync(){fs2Programme();
  const exists=!!world, quick=$('#quickStart'), create=$('#createWorld'),isHome=$('.view.active')?.id==='dashboard';
@@ -3186,7 +3224,7 @@ function fs2ReplaceAction(id,action){const original=$(id);const next=original.cl
 fs2ReplaceAction('#quickStart',()=>{if(!fs2BootReady||world)return;if(activeTeams().length<6)teams.forEach(t=>t.active=true);createWorld()});
 fs2ReplaceAction('#createWorld',()=>{if(!fs2BootReady)return;if(world&&!confirm('Crear otro universo reemplaza la partida actual de FutbolSim 2. Exporta una copia desde Historia antes de continuar. ¿Crear un universo nuevo?'))return;createWorld()});
 
-function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.6':'DINASTÍAS · 1.6';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
+function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.7':'DINASTÍAS · 1.7';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
 const fs2Switch=switchView;switchView=function(v){fs2Switch(v);fs2Sync()};
 function fs2Move(d){const i=fs2Index()+d;if(i<0||i>=FS2_VIEWS.length)return;vmGo(FS2_VIEWS[i]);fs2Sync()}
 $('#fs2-prev').onclick=()=>fs2Move(-1);$('#fs2-next').onclick=()=>fs2Move(1);
@@ -3195,6 +3233,7 @@ function fs2GestureBlocked(el){for(let n=el;n&&n!==$('.content');n=n.parentEleme
 $('.content').addEventListener('touchstart',e=>{fs2Start=null;if(e.touches.length!==1||fs2GestureBlocked(e.target)||$('#vmMoreBackdrop').classList.contains('open'))return;const t=e.touches[0];if(t.clientX<22||t.clientX>innerWidth-22)return;fs2Start={x:t.clientX,y:t.clientY,t:performance.now()}},{passive:true});
 $('.content').addEventListener('touchcancel',()=>fs2Start=null,{passive:true});
 $('.content').addEventListener('touchend',e=>{if(!fs2Start)return;const start=fs2Start;fs2Start=null;const t=e.changedTouches[0];if(!t||e.touches.length)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>=65&&Math.abs(dx)>Math.abs(dy)*1.6&&performance.now()-start.t<950){fs2Move(dx<0?1:-1);}},{passive:true});
+renderMarket();
 const fs2RenderAll=renderAll;renderAll=function(){fs2RenderAll();fs2Sync()};fs2Sync();
 window.FutbolSim2={go:vmGo, chart:vm152ClubSeasonChart,storageKeys:()=>({db:VM_DB,auto:AUTO_SAVE_KEY})};
 })();
