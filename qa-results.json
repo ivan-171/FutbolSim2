@@ -1,0 +1,625 @@
+[
+  [
+    "coreTest",
+    [
+      {
+        "name": "Genera clubes con 18 jugadores y entrenador",
+        "ok": true
+      },
+      {
+        "name": "Pool ampliado reduce duplicados",
+        "ok": true
+      },
+      {
+        "name": "Nombres de jugador editables",
+        "ok": true
+      },
+      {
+        "name": "Calendario par todos contra todos",
+        "ok": true
+      },
+      {
+        "name": "Calendario impar usa descanso",
+        "ok": true
+      },
+      {
+        "name": "Ida y vuelta duplica partidos",
+        "ok": true
+      },
+      {
+        "name": "Modo valoraciones crea mundo",
+        "ok": true
+      },
+      {
+        "name": "Modo igualados fija fuerza",
+        "ok": true
+      },
+      {
+        "name": "Modo azar anula ratings",
+        "ok": true
+      },
+      {
+        "name": "Entrenador influye en modo valoraciones",
+        "ok": true
+      },
+      {
+        "name": "XI contiene 11 jugadores",
+        "ok": true
+      },
+      {
+        "name": "Lesiones sacan jugador del XI",
+        "ok": true
+      },
+      {
+        "name": "Partido produce marcador válido",
+        "ok": true
+      },
+      {
+        "name": "Goles van a jugador y clubCareer",
+        "ok": true
+      },
+      {
+        "name": "Asistencias no superan goles",
+        "ok": true
+      },
+      {
+        "name": "Copa con 12 crea byes válidos",
+        "ok": true
+      },
+      {
+        "name": "Copa termina con ganador",
+        "ok": true
+      },
+      {
+        "name": "Empate Copa produce penaltis",
+        "ok": true
+      },
+      {
+        "name": "Simular jornada afecta solo pestaña Primera",
+        "ok": true
+      },
+      {
+        "name": "Simular jornada afecta solo pestaña Segunda",
+        "ok": true
+      },
+      {
+        "name": "Completar división no completa la otra",
+        "ok": true
+      },
+      {
+        "name": "Liga termina al completar ambas divisiones",
+        "ok": true
+      },
+      {
+        "name": "Simulación granular juega solo un partido",
+        "ok": true
+      },
+      {
+        "name": "Jornada parcial no duplica resultados",
+        "ok": true
+      },
+      {
+        "name": "Finalizar temporada abre mercado",
+        "ok": true
+      },
+      {
+        "name": "Historial guarda tablas completas",
+        "ok": true
+      },
+      {
+        "name": "Historial guarda finalista de Copa",
+        "ok": true
+      },
+      {
+        "name": "Ascensos y descensos mantienen tamaños",
+        "ok": true
+      },
+      {
+        "name": "Draft genera un pick por club",
+        "ok": true
+      },
+      {
+        "name": "Draft pick nº1 va al último de Segunda",
+        "ok": true
+      },
+      {
+        "name": "Draft está ordenado de mejor a peor",
+        "ok": true
+      },
+      {
+        "name": "Draft deja jugadores transferibles cuando el comprador tiene hueco",
+        "ok": true
+      },
+      {
+        "name": "Estadísticas de temporada se reinician",
+        "ok": true
+      },
+      {
+        "name": "Carrera y clubCareer persisten",
+        "ok": true
+      },
+      {
+        "name": "Envejecimiento incrementa edad",
+        "ok": true
+      },
+      {
+        "name": "Retirada archiva y cantera rellena",
+        "ok": true
+      },
+      {
+        "name": "Mercado bloquea plantilla corta",
+        "ok": true
+      },
+      {
+        "name": "Mercado protege último portero",
+        "ok": true
+      },
+      {
+        "name": "Traspaso registra historial de jugador y mundo",
+        "ok": true
+      },
+      {
+        "name": "Mercado coherente genera ofertas coherentes",
+        "ok": true
+      },
+      {
+        "name": "Mercado caos genera ofertas caos",
+        "ok": true
+      },
+      {
+        "name": "Diversidad evita 3 compradores seguidos",
+        "ok": true
+      },
+      {
+        "name": "Diversidad limita comprador a 2 de últimas 5",
+        "ok": true
+      },
+      {
+        "name": "Mercado automático completa operaciones",
+        "ok": true
+      },
+      {
+        "name": "Descendido aumenta atractivo vendedor coherente",
+        "ok": true
+      },
+      {
+        "name": "Ascendido detectado para refuerzo",
+        "ok": true
+      },
+      {
+        "name": "Club profile reconstruye posiciones históricas",
+        "ok": true
+      },
+      {
+        "name": "Palmarés deriva títulos por club",
+        "ok": true
+      },
+      {
+        "name": "Leyendas de club usan clubCareer",
+        "ok": true
+      },
+      {
+        "name": "Récord de partido se actualiza",
+        "ok": true
+      },
+      {
+        "name": "Rivalidades acumulan encuentros",
+        "ok": true
+      },
+      {
+        "name": "Hall of Fame tiene candidatos y club",
+        "ok": true
+      },
+      {
+        "name": "Payload es v5.5 compacto",
+        "ok": true
+      },
+      {
+        "name": "Migración añade coach y marketConfig",
+        "ok": true
+      },
+      {
+        "name": "UI selector plantillas contiene clubes",
+        "ok": true
+      },
+      {
+        "name": "UI cambia entre vistas",
+        "ok": true
+      },
+      {
+        "name": "Copa granular resuelve un cruce",
+        "ok": true
+      },
+      {
+        "name": "Stress 4 temporadas Valoraciones + mercado",
+        "ok": true
+      },
+      {
+        "name": "Stress 3 temporadas Igualados",
+        "ok": true
+      },
+      {
+        "name": "Stress 3 temporadas Azar total",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "balanceTest",
+    [
+      {
+        "name": "relegated can reshape up to five without bypassing roster floors",
+        "ok": true
+      },
+      {
+        "name": "seller diversity no triple",
+        "ok": true
+      },
+      {
+        "name": "seller max 2 in rolling 5",
+        "ok": true
+      },
+      {
+        "name": "buyer can replace at positional max",
+        "ok": true
+      },
+      {
+        "name": "roster trimming -> free agents",
+        "ok": true
+      },
+      {
+        "name": "finance top prize > bottom",
+        "ok": true
+      },
+      {
+        "name": "compact drops playerStats",
+        "ok": true
+      },
+      {
+        "name": "payload avoids duplicate teams",
+        "ok": true
+      },
+      {
+        "name": "market close coherent roster floors",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "draftTest",
+    [
+      {
+        "name": "draft position quota keeps GK scarce",
+        "ok": true
+      },
+      {
+        "name": "draft nº1 position is not structurally fixed",
+        "ok": true
+      },
+      {
+        "name": "draft class stores identity metadata",
+        "ok": true
+      },
+      {
+        "name": "draft pick quality remains descending",
+        "ok": true
+      },
+      {
+        "name": "fourth keeper immediately replaces weaker existing keeper",
+        "ok": true
+      },
+      {
+        "name": "drafted player is protected even if lowest OVR",
+        "ok": true
+      },
+      {
+        "name": "draft immediate roster never exceeds positional caps",
+        "ok": true
+      },
+      {
+        "name": "draft history preserves released-player note",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "balance13Test",
+    [
+      {
+        "name": "market allows five incoming and outgoing",
+        "ok": true
+      },
+      {
+        "name": "stagnation warning after seven bad D2 seasons",
+        "ok": true
+      },
+      {
+        "name": "top4 resets stagnation streak",
+        "ok": true
+      },
+      {
+        "name": "treasury cost rises with budget",
+        "ok": true
+      },
+      {
+        "name": "season finance respects 135 cap",
+        "ok": true
+      },
+      {
+        "name": "automatic market has more movement",
+        "ok": true
+      },
+      {
+        "name": "automatic market preserves roster rules",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "autosaveTest",
+    [
+      {
+        "name": "Latest candidate uses payload savedAt",
+        "ok": true
+      },
+      {
+        "name": "Emergency slot is a resume candidate",
+        "ok": true
+      },
+      {
+        "name": "Hotfix schema compatible",
+        "ok": true
+      },
+      {
+        "name": "Serial save queue exists",
+        "ok": true
+      },
+      {
+        "name": "Emergency save function exists",
+        "ok": true
+      },
+      {
+        "name": "30 second watchdog configured",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "vm14Test",
+    [
+      {
+        "name": "dynamic rating ignores static legacy club OVR",
+        "ok": true
+      },
+      {
+        "name": "potential exists for all active players",
+        "ok": true
+      },
+      {
+        "name": "development projection bounded -3..+3",
+        "ok": true
+      },
+      {
+        "name": "one player cannot move twice in one window",
+        "ok": true
+      },
+      {
+        "name": "no hard five-move cap",
+        "ok": true
+      },
+      {
+        "name": "core sale requires sporting jump or premium",
+        "ok": true
+      },
+      {
+        "name": "auto market leaves no player with two transfers same season",
+        "ok": true
+      },
+      {
+        "name": "rosters remain legal after smart market",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "vm141Test",
+    [
+      {
+        "name": "champion is recognized from last completed season",
+        "ok": true
+      },
+      {
+        "name": "strong relegated club gets immediate-return plan",
+        "ok": true
+      },
+      {
+        "name": "weak relegated club can still rebuild",
+        "ok": true
+      },
+      {
+        "name": "market plan baseline survives repeated auto-market initialization",
+        "ok": true
+      },
+      {
+        "name": "champion cannot shed 4+ XI points in one sale",
+        "ok": true
+      },
+      {
+        "name": "champion rule does not prohibit every sale",
+        "ok": true
+      },
+      {
+        "name": "swaps respect champion squad strength",
+        "ok": true
+      },
+      {
+        "name": "already relegated champion is not given a hidden match bonus",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "vm142Test",
+    [
+      {
+        "name": "coach editor saves name age rating style",
+        "ok": true
+      },
+      {
+        "name": "coach rating and style affect team power",
+        "ok": true
+      },
+      {
+        "name": "coach replacement preserves previous coach",
+        "ok": true
+      },
+      {
+        "name": "coach replacement disallows identical name",
+        "ok": true
+      },
+      {
+        "name": "match ratings untouched in equal mode",
+        "ok": true
+      },
+      {
+        "name": "match ratings ignore past champion status",
+        "ok": true
+      },
+      {
+        "name": "coach history serializes in save",
+        "ok": true
+      },
+      {
+        "name": "coach age/rating domain supports rebuilding",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "vm15Test",
+    [
+      {
+        "name": "histórico de temporada y tabla completa",
+        "ok": true
+      },
+      {
+        "name": "datos de subcampeón y finalista copero conservados",
+        "ok": true
+      },
+      {
+        "name": "racha de temporadas usa posiciones reales",
+        "ok": true
+      },
+      {
+        "name": "índice ELO estimado sin partidos reconstruidos",
+        "ok": true
+      },
+      {
+        "name": "descubrimientos basados en tablas",
+        "ok": true
+      },
+      {
+        "name": "era exige cuatro años reales",
+        "ok": true
+      },
+      {
+        "name": "archivar temporada exacta es idempotente",
+        "ok": true
+      },
+      {
+        "name": "registro de resultados conserva solo campos mínimos",
+        "ok": true
+      },
+      {
+        "name": "archivo de partidos sobrevive compactación de guardado",
+        "ok": true
+      },
+      {
+        "name": "clasificación y ELO independiente de los títulos",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "vm151Test",
+    [
+      {
+        "name": "insignia de Liga basada en la tabla real",
+        "ok": true
+      },
+      {
+        "name": "sin temporadas no inventa hazañas",
+        "ok": true
+      },
+      {
+        "name": "años consecutivos se agrupan con T inicial y final",
+        "ok": true
+      },
+      {
+        "name": "descripción segura para HTML",
+        "ok": true
+      },
+      {
+        "name": "doblete solo cuando gana ambas competiciones",
+        "ok": true
+      },
+      {
+        "name": "racha histórica necesita años consecutivos",
+        "ok": true
+      },
+      {
+        "name": "no confunde partidos sin archivar con rachas exactas",
+        "ok": true
+      },
+      {
+        "name": "insignias ordenadas por relevancia",
+        "ok": true
+      },
+      {
+        "name": "categorías de logros son conocidas",
+        "ok": true
+      }
+    ]
+  ],
+  [
+    "vm152Test",
+    [
+      {
+        "name": "Gráfico incluye cada temporada real",
+        "ok": true
+      },
+      {
+        "name": "Año y posición accesibles al tocar",
+        "ok": true
+      },
+      {
+        "name": "Finalista copa en morado y ganador en verde",
+        "ok": true
+      },
+      {
+        "name": "Las ligas ganadas retienen oro",
+        "ok": true
+      },
+      {
+        "name": "Comparativas históricas usan solo clasificaciones reales",
+        "ok": true
+      },
+      {
+        "name": "Rachas se calculan por año consecutivo",
+        "ok": true
+      },
+      {
+        "name": "Rankings comparativos incluyen los extremos",
+        "ok": true
+      },
+      {
+        "name": "La comparación de clubes muestra puestos reales",
+        "ok": true
+      },
+      {
+        "name": "No se añade nada al esquema guardado",
+        "ok": true
+      }
+    ]
+  ]
+]
