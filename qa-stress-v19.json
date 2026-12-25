@@ -1,0 +1,308 @@
+{
+  "season": 31,
+  "archived": 30,
+  "distinctChampions": 14,
+  "moves": {
+    "avg": 74.13333333333334,
+    "min": 68,
+    "max": 82,
+    "all": [
+      72,
+      69,
+      81,
+      75,
+      76,
+      75,
+      72,
+      76,
+      68,
+      73,
+      74,
+      74,
+      74,
+      76,
+      70,
+      68,
+      71,
+      77,
+      70,
+      78,
+      82,
+      74,
+      75,
+      77,
+      76,
+      75,
+      77,
+      73,
+      72,
+      74
+    ]
+  },
+  "budgets": {
+    "first": {
+      "season": 1,
+      "min": 6.2,
+      "max": 133.8,
+      "mean": 51.44375000000001,
+      "median": 50.1,
+      "atCap": 0
+    },
+    "last": {
+      "season": 30,
+      "min": 2.6,
+      "max": 38.7,
+      "mean": 16.96875,
+      "median": 12.95,
+      "atCap": 0
+    },
+    "avgMedian": 37.76499999999999,
+    "capObservations": 5,
+    "series": [
+      {
+        "season": 1,
+        "min": 6.2,
+        "max": 133.8,
+        "mean": 51.44375000000001,
+        "median": 50.1,
+        "atCap": 0
+      },
+      {
+        "season": 2,
+        "min": 11.1,
+        "max": 129.2,
+        "mean": 56.54375,
+        "median": 47.95,
+        "atCap": 0
+      },
+      {
+        "season": 3,
+        "min": 13.3,
+        "max": 135,
+        "mean": 56.625,
+        "median": 48.05,
+        "atCap": 1
+      },
+      {
+        "season": 4,
+        "min": 18.6,
+        "max": 135,
+        "mean": 58.35000000000001,
+        "median": 56.85,
+        "atCap": 1
+      },
+      {
+        "season": 5,
+        "min": 6.6,
+        "max": 106.5,
+        "mean": 60.06250000000001,
+        "median": 64.15,
+        "atCap": 0
+      },
+      {
+        "season": 6,
+        "min": 4.8,
+        "max": 121.6,
+        "mean": 61.51875,
+        "median": 57.7,
+        "atCap": 0
+      },
+      {
+        "season": 7,
+        "min": 7.9,
+        "max": 110.2,
+        "mean": 61.9125,
+        "median": 63.95,
+        "atCap": 0
+      },
+      {
+        "season": 8,
+        "min": 25.2,
+        "max": 131.5,
+        "mean": 62.287499999999994,
+        "median": 55.95,
+        "atCap": 0
+      },
+      {
+        "season": 9,
+        "min": 11,
+        "max": 106.8,
+        "mean": 61.99999999999999,
+        "median": 64.1,
+        "atCap": 0
+      },
+      {
+        "season": 10,
+        "min": 3.7,
+        "max": 135,
+        "mean": 60.93124999999999,
+        "median": 52.7,
+        "atCap": 1
+      },
+      {
+        "season": 11,
+        "min": 1.5,
+        "max": 101.7,
+        "mean": 57.60625,
+        "median": 57.150000000000006,
+        "atCap": 0
+      },
+      {
+        "season": 12,
+        "min": 4.8,
+        "max": 119.6,
+        "mean": 54.38125,
+        "median": 51.35,
+        "atCap": 0
+      },
+      {
+        "season": 13,
+        "min": 5.3,
+        "max": 87.2,
+        "mean": 52.23125000000001,
+        "median": 52.95,
+        "atCap": 0
+      },
+      {
+        "season": 14,
+        "min": 8.7,
+        "max": 105.5,
+        "mean": 50.325,
+        "median": 47,
+        "atCap": 0
+      },
+      {
+        "season": 15,
+        "min": 5.8,
+        "max": 135,
+        "mean": 47.262499999999996,
+        "median": 38.9,
+        "atCap": 1
+      },
+      {
+        "season": 16,
+        "min": 9.1,
+        "max": 103.6,
+        "mean": 42.1125,
+        "median": 33,
+        "atCap": 0
+      },
+      {
+        "season": 17,
+        "min": 3.8,
+        "max": 135,
+        "mean": 39.2125,
+        "median": 28.75,
+        "atCap": 1
+      },
+      {
+        "season": 18,
+        "min": 4.1,
+        "max": 105.8,
+        "mean": 36.6125,
+        "median": 32.3,
+        "atCap": 0
+      },
+      {
+        "season": 19,
+        "min": 10.2,
+        "max": 82.3,
+        "mean": 35.34375,
+        "median": 30.549999999999997,
+        "atCap": 0
+      },
+      {
+        "season": 20,
+        "min": 10.8,
+        "max": 68.4,
+        "mean": 32.724999999999994,
+        "median": 32.5,
+        "atCap": 0
+      },
+      {
+        "season": 21,
+        "min": 1.6,
+        "max": 71.3,
+        "mean": 29.5875,
+        "median": 25.799999999999997,
+        "atCap": 0
+      },
+      {
+        "season": 22,
+        "min": 2.6,
+        "max": 62.2,
+        "mean": 26.493750000000002,
+        "median": 18.15,
+        "atCap": 0
+      },
+      {
+        "season": 23,
+        "min": 1.9,
+        "max": 87.5,
+        "mean": 25.606250000000003,
+        "median": 23.700000000000003,
+        "atCap": 0
+      },
+      {
+        "season": 24,
+        "min": 3.2,
+        "max": 84.3,
+        "mean": 23.28125,
+        "median": 18.05,
+        "atCap": 0
+      },
+      {
+        "season": 25,
+        "min": 3.3,
+        "max": 76.4,
+        "mean": 21.75625,
+        "median": 16.2,
+        "atCap": 0
+      },
+      {
+        "season": 26,
+        "min": 3,
+        "max": 52.3,
+        "mean": 18.86875,
+        "median": 12.25,
+        "atCap": 0
+      },
+      {
+        "season": 27,
+        "min": 3,
+        "max": 108.9,
+        "mean": 18.80625,
+        "median": 12.05,
+        "atCap": 0
+      },
+      {
+        "season": 28,
+        "min": 1.8,
+        "max": 53.6,
+        "mean": 16.50625,
+        "median": 16,
+        "atCap": 0
+      },
+      {
+        "season": 29,
+        "min": 1.9,
+        "max": 47.5,
+        "mean": 16.231250000000003,
+        "median": 11.850000000000001,
+        "atCap": 0
+      },
+      {
+        "season": 30,
+        "min": 2.6,
+        "max": 38.7,
+        "mean": 16.96875,
+        "median": 12.95,
+        "atCap": 0
+      }
+    ]
+  },
+  "violations": [],
+  "stagnant": [],
+  "freeAgents": 79,
+  "rawBytes": 1442963
+}

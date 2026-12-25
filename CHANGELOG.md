@@ -34,3 +34,7 @@ QA: 142/142 motor, cuatro tamaños; mercado cerrado, apertura, búsqueda, persis
 ## 1.8
 Expediente individual de jugador, visible desde la plantilla: valoración, edad, posición, potencial, disponibilidad y valor; partidos, goles y asistencias de temporada y carrera; historial de clubes y movimientos realmente registrados. Diseño editorial, lectura independiente del modo de edición y controles accesibles. Sin inventar historial faltante.
 QA: 142/142 motor, cuatro tamaños; apertura/cierre de expediente, datos históricos, filtros y modo edición en dos móviles emulados.
+
+## 1.9 — cierre de diez iteraciones
+Auditoría integral. Importación de JSON estructuralmente validada antes de sustituir la partida, confirmación y copia previa en almacenamiento propio, restauración de la copia previa. Migración explícita de una partida sintética generada desde el código original, nunca datos reales del usuario.
+QA: 142/142 motor; 60 pantallas (12 secciones × 5 tamaños), 30 temporadas sintéticas, 14 campeones distintos y cero infracciones de tamaño de plantilla/posiciones; archivo de 30 temporadas ~1.44 MB sin comprimir. Verificados rechazo de archivo dañado, importar, deshacer y recargar. Migración del original VM1.5.2 a T2 con historial conservado, usando el HTML del commit 191c907d1894b55514b988d07b114ae85e8605ce en original-fixture/index.html. No probado en dispositivo iPhone físico.

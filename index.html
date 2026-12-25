@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="FutbolSim 2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>FutbolSim 2 · 1.8</title>
+<title>FutbolSim 2 · 1.9</title>
 <style>
 :root{
  --bg:#08101d;--panel:#111c31;--panel2:#16243d;--line:#273a5d;--text:#f4f7ff;--muted:#91a5c5;
@@ -698,12 +698,18 @@ header{background:#121811;border-bottom:1px solid #495748}
 .fs2-file-clubs{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,44px);gap:5px;padding:8px 0;border-bottom:1px solid #536449;font-size:12px}
 .fs2-file-clubs>*:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
 .fs2-file-trade{padding:7px 0;border-bottom:1px solid #536449;font-size:12px;}
+/* FS2 1.9 — final audit: safe archive import and control spacing */
+#fs2-undo-import[hidden]{display:none!important}
+#history .saveTools{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#history .saveTools .btn{min-height:44px;text-align:left;}
+#history .saveTools #fs2-undo-import{grid-column:1/-1;border-color:#c3a363;color:#eadfb4}
+#fs2-import-note{padding:8px 0;border-bottom:1px solid #536449;font-size:12px;color:#c5d6c3}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.8</small></div>
+ <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.9</small></div>
  <div class="headstats"><div class="hstat">Temporada <b id="hSeason">1</b></div><div class="hstat">Fase <b id="hPhase">Preparación</b></div><div class="hstat">Modo <b id="hMode">Valoraciones</b></div><div class="hstat">Autosave <b id="autosaveState">—</b></div></div>
 </header>
 <main>
@@ -861,7 +867,7 @@ header{background:#121811;border-bottom:1px solid #495748}
 </div>
 
 <div id="history" class="view">
- <div class="hero"><div><h1>Historia y palmarés</h1><p>Tablas finales, campeones, finalistas, ascensos, descensos y archivo completo.</p></div><div class="saveTools"><button class="btn" id="saveBtn">Guardar ahora</button><button class="btn" id="loadBtn">Cargar último</button><button class="btn" id="exportBtn">Exportar JSON</button><button class="btn" id="importBtn">Importar JSON</button><input id="importFile" type="file" accept="application/json,.json"></div></div>
+ <div class="hero"><div><h1>Historia y palmarés</h1><p>Tablas finales, campeones, finalistas, ascensos, descensos y archivo completo.</p></div><div class="saveTools"><button class="btn" id="saveBtn">Guardar ahora</button><button class="btn" id="loadBtn">Cargar último</button><button class="btn" id="exportBtn">Exportar JSON</button><button class="btn" id="importBtn">Importar JSON</button><button class="btn" id="fs2-undo-import" hidden>Restaurar antes de importar</button><input id="importFile" type="file" accept="application/json,.json"></div></div>
  <div class="palmaresGrid">
    <div class="card"><h3>Palmarés de clubes</h3><div id="palmaresTable"></div></div>
    <div class="card"><h3>Grandes hitos</h3><div id="historyHighlights"></div></div>
@@ -3241,6 +3247,31 @@ $('#fs2-file-close').onclick=()=>$('#fs2-player-file').close();
 $('#fs2-player-file').addEventListener('click',e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()}});
 const fs2OldSquadCards=fs2SquadCards;fs2SquadCards=function(){fs2OldSquadCards();$$('#playerList .playerrow').forEach(row=>{if(!row.dataset.playerId||row.querySelector('.fs2-player-dossier'))return;const b=document.createElement('button');b.type='button';b.className='btn fs2-player-dossier';b.textContent='Ver expediente ›';b.setAttribute('aria-label','Ver expediente de '+row.querySelector('.pn').value);b.onclick=()=>fs2PlayerFile(+row.dataset.playerId);row.appendChild(b)})}
 
+function fs2ValidPayload(payload){
+ const w=payload?.world!==undefined?payload.world:payload;if(!w||typeof w!=='object'||!w.config||!w.season||!Array.isArray(w.teams)||w.teams.length<6||!Number.isInteger(w.season.no)||w.season.no<1||!['season','market'].includes(w.phase))return false;
+ const ids=w.teams.map(t=>t?.id),validId=x=>Number.isInteger(x)&&x>0;if(!ids.every(validId)||new Set(ids).size!==ids.length)return false;
+ const allPlayers=w.teams.flatMap(t=>Array.isArray(t.players)?t.players:[null]);if(!allPlayers.every(p=>p&&validId(p.id)&&typeof p.name==='string'&&POS.includes(p.pos)&&Number.isFinite(p.ovr)))return false;if(new Set(allPlayers.map(p=>p.id)).size!==allPlayers.length)return false;
+ const season=w.season;for(const k of ['d1ids','d2ids','d1Schedule','d2Schedule'])if(!Array.isArray(season[k]))return false;
+ const divs=[...season.d1ids,...season.d2ids];if(divs.length!==ids.length||new Set(divs).size!==ids.length||!divs.every(x=>ids.includes(x)))return false;
+ if(!season.cup||!Array.isArray(season.cup.currentPairs)||!Number.isInteger(season.d1Round)||!Number.isInteger(season.d2Round)||season.d1Round<0||season.d2Round<0||season.d1Round>season.d1Schedule.length||season.d2Round>season.d2Schedule.length)return false;
+ return true;
+}
+const fs2OldCollect=vmCollectSaveCandidates;vmCollectSaveCandidates=async function(){return(await fs2OldCollect()).filter(x=>x.slot!=='fs2-pre-import'&&fs2ValidPayload(x.payload))};
+async function fs2ApplyImport(payload,{undo=false}={}){
+ if(!fs2ValidPayload(payload)){note('Archivo incompatible o dañado; no se ha cambiado tu partida.');return false}
+ if(world&&!confirm(undo?'¿Restaurar la partida anterior a la importación?':'¿Importar y sustituir la partida de FutbolSim 2? Se guardará una copia previa.'))return false;
+ const prev={world,teams,nextTeamId,nextPlayerId,rngState,leagueTab},testing=TESTING;
+ try{
+  if(world&&!undo)await vmPut('fs2-pre-import',statePayload(),'Copia previa a la importación');
+  TESTING=true;applySavedPayload(structuredClone(payload),'');TESTING=testing;await autosave('import');note(undo?'Partida anterior restaurada':'Partida importada correctamente');await fs2UndoInfo();return true;
+ }catch(e){TESTING=testing;({world,teams,nextTeamId,nextPlayerId,rngState,leagueTab}=prev);renderAll();note('No se pudo importar; tu partida se conserva.');return false}
+}
+async function fs2UndoInfo(){const button=$('#fs2-undo-import');try{button.hidden=!((await vmGet('fs2-pre-import'))?.payload?.world)}catch{button.hidden=true}}
+const fs2ImportOld=$('#importFile'),fs2ImportNew=fs2ImportOld.cloneNode(true);fs2ImportOld.replaceWith(fs2ImportNew);
+fs2ImportNew.addEventListener('change',async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{const payload=JSON.parse(await f.text());await fs2ApplyImport(payload)}catch{note('JSON no válido; tu partida se conserva.')}});
+$('#fs2-undo-import').onclick=async()=>{try{const rec=await vmGet('fs2-pre-import');if(rec?.payload)await fs2ApplyImport(rec.payload,{undo:true})}catch{note('No se encontró la copia previa')}};
+const fs2StorageNote=document.createElement('p');fs2StorageNote.id='fs2-import-note';fs2StorageNote.textContent='Tus partidas de FutbolSim 2 son independientes. Importa una copia JSON del original solo si quieres trasladarla; el original no se modifica.';$('#history .hero').after(fs2StorageNote);fs2UndoInfo();
+
 let fs2BootReady=false;
 ['#playerSearch','#playerPosFilter','#playerStatusFilter','#playerSort','#playerTeamSelect'].forEach(sel=>$(sel)?.addEventListener(sel==='#playerSearch'?'input':'change',fs2SquadCards));
 function fs2HomeSync(){fs2Programme();
@@ -3258,7 +3289,7 @@ function fs2ReplaceAction(id,action){const original=$(id);const next=original.cl
 fs2ReplaceAction('#quickStart',()=>{if(!fs2BootReady||world)return;if(activeTeams().length<6)teams.forEach(t=>t.active=true);createWorld()});
 fs2ReplaceAction('#createWorld',()=>{if(!fs2BootReady)return;if(world&&!confirm('Crear otro universo reemplaza la partida actual de FutbolSim 2. Exporta una copia desde Historia antes de continuar. ¿Crear un universo nuevo?'))return;createWorld()});
 
-function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.8':'DINASTÍAS · 1.8';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
+function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.9':'DINASTÍAS · 1.9';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
 const fs2Switch=switchView;switchView=function(v){fs2Switch(v);fs2Sync()};
 function fs2Move(d){const i=fs2Index()+d;if(i<0||i>=FS2_VIEWS.length)return;vmGo(FS2_VIEWS[i]);fs2Sync()}
 $('#fs2-prev').onclick=()=>fs2Move(-1);$('#fs2-next').onclick=()=>fs2Move(1);
