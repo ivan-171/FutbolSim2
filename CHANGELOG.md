@@ -14,3 +14,7 @@ QA: 142/142 motor, 4 tamaños, temporada completa y recarga, cancelación de rei
 ## 1.3
 Explorar clubes por nombre/división, acceso directo a su plantilla, tarjetas de jugador legibles sin inputs por defecto, edición deliberada y limpiar filtros. Etiquetas accesibles, estadísticas con contexto, sin cambiar el motor.
 QA: 142/142 motor, cuatro tamaños; flujo de filtros, club → plantilla, edición y cambio real de valoración probado (qa-scout-v13.py).
+
+## 1.4
+Gráfico de trayectoria con escalas separadas de Liga y Copa, últimas diez temporadas o historial completo y recuento de títulos/Primera en el periodo. Rediseño orientado a videojuego de gestión deportiva: superficies planas, jerarquía tipográfica y datos con líneas de marcador, barra con iconos vectoriales propios, eliminados emojis ornamentales y tarjetas redondeadas. Sin imágenes nuevas.
+QA: 142/142 motor, cuatro tamaños; temporada completa, guardado/recarga, clubes y jugadores, doce temporadas reales (ganador de Copa incluido) y selección de intervalos.

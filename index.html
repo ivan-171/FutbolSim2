@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="FutbolSim 2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>FutbolSim 2 · 1.3</title>
+<title>FutbolSim 2 · 1.4</title>
 <style>
 :root{
  --bg:#08101d;--panel:#111c31;--panel2:#16243d;--line:#273a5d;--text:#f4f7ff;--muted:#91a5c5;
@@ -496,12 +496,74 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #players .playerrow.fs2-readonly>.fs2-player-info{grid-column:1/-1;color:#b9cbbd;font-size:11px;line-height:1.55}
 #players .playerrow.fs2-readonly>input,#players .playerrow.fs2-readonly>select,#players .playerrow.fs2-readonly>span:not([class^=fs2-]){display:none!important}
 #players .playerrow:not(.fs2-readonly)>.fs2-player-name,#players .playerrow:not(.fs2-readonly)>.fs2-player-rating,#players .playerrow:not(.fs2-readonly)>.fs2-player-pos,#players .playerrow:not(.fs2-readonly)>.fs2-player-info{display:none}
+/* FS2 1.4 - independent competition lanes and historical ranges */
+.vm152Bar{align-items:flex-end;min-height:70px;height:70px;}
+.vm152LeagueHalf{height:var(--leagueHeight,70px)}
+.vm152CupHalf{height:var(--cupHeight,5px)}
+.vm152SeasonCol[hidden]{display:none!important}
+.vm152Track{gap:4px}
+.fs2-range{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.fs2-range button{min-height:37px;flex:1}
+.fs2-range button[aria-pressed=true]{background:#dbe7a4;color:#14271a;border-color:#dbe7a4}
+.fs2-range-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0;font-size:10px;}
+.fs2-range-summary span{display:block;background:#16271b;border-bottom:2px solid #536449;text-align:center;padding:6px 3px;color:#c5d6c3}
+.fs2-range-summary strong{display:block;font-size:19px;color:#e5efb1}
+/* FS2 1.4 | presentation rethink: a match programme, not a dashboard template */
+:root{--surface:#121a14;--bg:#101710;--panel:#172219;--text:#f4f3e8;--muted:#a8b7a5;--line:#364538;--accent:#dce7a4;}
+body,html{background:#101710}
+header{height:52px;background:#101710;border-bottom:1px solid #536449;}
+.brand{font-family:Impact,"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:.065em;font-size:21px;}
+.brand:before{content:'FS';font-size:15px;letter-spacing:-.05em;font-weight:900;background:#dce7a4;border-radius:0;width:31px;height:31px;}
+.brand small{font-family:system-ui,sans-serif;font-size:10px;font-weight:600;letter-spacing:.02em;}
+.hero h1,.focusTitle{font-family:Impact,"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:.015em;line-height:1.04;}
+.hero h1{font-size:29px;text-transform:uppercase}
+.hero p{font-size:12px;line-height:1.4}
+.card,.vm15Panel,.vm152SeasonChart,.commandbar,.round,.transfer{border:0;border-top:1px solid #536449;border-radius:0;background:#172219;padding:12px 10px;box-shadow:none;}
+.card h3{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+#dashboard .g4{gap:0!important;border-top:1px solid #536449}
+#dashboard .g4 .card{border:0;border-bottom:1px solid #354739;background:transparent;padding:11px 8px}
+#dashboard .g4 .card:nth-child(odd){border-right:1px solid #354739}
+#dashboard .g4 .kpi{font-family:Impact,"Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:.01em}
+.focusPanel{background:#1b3522;border:0;border-left:4px solid #dce7a4;border-radius:0;}
+.focusPanel:after{border-radius:0;border:1px solid #9cad8555;transform:rotate(0);width:190px;height:108px;right:-20px;bottom:15px;pointer-events:none}
+.focusEyebrow{letter-spacing:.13em;font-weight:700;font-size:10px}
+.btn,.tab,.vm-more-item{border-radius:0;box-shadow:none}
+.btn:not(.primary):not(.good):not(.warn):not(.cup){background:#233727;border-color:#536449}
+.btn.primary{background:#dce7a4;color:#14251a;border:0}
+.btn.cup{background:#423449;border-color:#916b9f}
+.vm-tabbar{gap:0;padding:0 6px var(--safe-b);background:#101710;border-top:1px solid #617552;}
+.vm-tab{position:relative;border-radius:0!important;margin:0;color:#a8b7a5;font-size:10px;background:transparent;}
+.vm-tab.active{background:transparent;color:#e5efb1}
+.vm-tab.active:before{content:"";position:absolute;top:0;left:15%;right:15%;height:3px;background:#dce7a4;}
+.vm-tab .ico{height:24px;width:24px;display:grid;place-items:center;line-height:1;}
+.vm-tab .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fs2-navrow{font-size:11px;border:0;border-bottom:1px solid #536449;padding:0 0 4px;margin:0 0 12px;}
+.fs2-navrow button{background:transparent;border-radius:0;color:#dce7a4;font-size:23px}
+.fs2-navrow small{color:#93a58e;font-size:10px;}
+.fs2-return{border:0;border-bottom:1px solid #536449;background:transparent;padding:8px 0}
+.vm-more-sheet{border-radius:0;background:#172219;border:1px solid #536449;padding:12px}
+.vm-more-item{border:0;border-bottom:1px solid #536449;background:transparent;text-align:left;padding:9px 5px}
+.vm-more-grid{gap:0 10px;}
+.miniStandRow,.vm-standing-row,.tablewrap,.historySeason,.vm15ClubSection{border-radius:0!important;box-shadow:none!important}
+.miniStandRow{background:transparent;border:0;border-bottom:1px solid #354739}
+.vm-standing-row{border:0;border-bottom:1px solid #354739;padding:10px 6px}
+#players .playerrow.fs2-readonly{border:0;border-bottom:1px solid #465846;border-radius:0;background:transparent;padding:10px 4px}
+#players .playerrow.fs2-readonly:nth-child(even){background:#1d2b1f}
+.editorToolbar{border:0;border-bottom:1px solid #536449;border-radius:0;background:transparent;padding:7px 0;}
+.clubTile{border-radius:0;background:#172219;border:0;border-bottom:1px solid #536449}
+.clubTile.active{border:0;border-bottom:3px solid #dce7a4;background:#273a29}
+input,select{border-radius:0}
+.vm152ChartHead,.vm152Picked,.fs2-range-summary span{border-radius:0}
+#clubProfile .fs2-range button[aria-pressed=true]{background:#dce7a4;color:#14251a;border-color:#dce7a4;}
+.vm152Jump{border-radius:0;background:#233727;border-color:#536449;}
+@media(min-width:700px){.vm-tabbar{width:620px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.3</small></div>
+ <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.4</small></div>
  <div class="headstats"><div class="hstat">Temporada <b id="hSeason">1</b></div><div class="hstat">Fase <b id="hPhase">Preparación</b></div><div class="hstat">Modo <b id="hMode">Valoraciones</b></div><div class="hstat">Autosave <b id="autosaveState">—</b></div></div>
 </header>
 <main>
@@ -547,7 +609,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 
 
 <div id="dashboard" class="view active">
- <div class="hero"><div><h1 id="fs2-home-title">Tu universo de fútbol</h1><p id="fs2-home-sub">Crea una liga y mira cómo evoluciona con el paso de los años.</p></div><div class="actions"><button class="btn primary" id="quickStart">⚡ Crear mundo rápido</button></div></div>
+ <div class="hero"><div><h1 id="fs2-home-title">Tu universo de fútbol</h1><p id="fs2-home-sub">Crea una liga y mira cómo evoluciona con el paso de los años.</p></div><div class="actions"><button class="btn primary" id="quickStart">Crear universo rápido</button></div></div>
  <div id="fs2-return" class="fs2-return" hidden></div><div class="dashboardFocus">
   <div class="focusPanel">
    <div class="focusEyebrow" id="focusEyebrow">NUEVO UNIVERSO</div>
@@ -568,7 +630,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </div>
 
 <div id="teams" class="view">
- <div class="hero"><div><h1>Clubes</h1><p id="clubEditorSubtitle">Diseña la estructura competitiva antes de crear el universo.</p></div><div class="actions"><button class="btn" id="addTeam">+ Añadir club</button><button class="btn" id="genTeams">🎲 Generar 16</button></div></div>
+ <div class="hero"><div><h1>Clubes</h1><p id="clubEditorSubtitle">Diseña la estructura competitiva antes de crear el universo.</p></div><div class="actions"><button class="btn" id="addTeam">+ Añadir club</button><button class="btn" id="genTeams">Generar 16</button></div></div>
  <div id="clubSetupEditor">
   <div class="editorToolbar"><div><b id="clubCountLabel">0 clubes activos</b><div class="muted tiny" id="clubEditorHint">Desmarca un club para dejarlo fuera del universo nuevo.</div></div><span class="scopeBadge" id="clubScopeBadge">Plantilla de nuevo universo</span></div>
   <div class="card"><div class="teamrow label"><span></span><span>Club</span><span>OVR</span><span>ATA</span><span>DEF</span><span></span></div><div id="teamList"></div></div>
@@ -609,7 +671,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </div>
 
 <div id="league" class="view">
- <div class="hero"><div><h1>Liga</h1><p>Marca el ritmo: partido a partido, siguiendo un club o jornada completa.</p></div><div class="actions"><button class="btn primary" id="simLeagueNext">▶ Siguiente partido</button><button class="btn" id="simLeagueRound">📅 Jornada de esta división</button><button class="btn" id="simLeagueAll">⏩ Completar esta división</button></div></div>
+ <div class="hero"><div><h1>Liga</h1><p>Marca el ritmo: partido a partido, siguiendo un club o jornada completa.</p></div><div class="actions"><button class="btn primary" id="simLeagueNext">Siguiente partido</button><button class="btn" id="simLeagueRound">Jornada completa</button><button class="btn" id="simLeagueAll">⏩ Completar esta división</button></div></div>
  <div class="tabs"><button class="tab active" data-div="d1">Primera</button><button class="tab" data-div="d2">Segunda</button></div>
  <div class="matchdayTools"><div class="left"><span class="label">Seguir club</span><select id="matchTeamSelect"></select><button class="btn" id="simTeamMatch">⚽ Simular su partido</button></div><div class="right"><span class="muted tiny">También puedes simular cualquier encuentro desde su propia tarjeta.</span></div></div>
  <div id="leagueReveal" class="resultReveal" style="display:none"></div>
@@ -617,7 +679,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </div>
 
 <div id="cup" class="view">
- <div class="hero"><div><h1>Copa</h1><p>Revela cada eliminatoria una a una o resuelve la ronda completa.</p></div><div class="actions"><button class="btn cup" id="simCupNext">▶ Siguiente cruce</button><button class="btn cup" id="simCupRound">🏆 Ronda completa</button><button class="btn cup" id="simCupAll">⏩ Completar Copa</button></div></div>
+ <div class="hero"><div><h1>Copa</h1><p>Revela cada eliminatoria una a una o resuelve la ronda completa.</p></div><div class="actions"><button class="btn cup" id="simCupNext">Siguiente cruce</button><button class="btn cup" id="simCupRound">Ronda completa</button><button class="btn cup" id="simCupAll">Completar Copa</button></div></div>
  <div id="cupReveal" class="resultReveal" style="display:none"></div>
  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px"><h3 id="cupTitle" style="margin:0">Copa</h3><span class="badge" id="cupBadge">—</span></div><div id="cupView" class="empty">Sin Copa.</div><div id="cupLastResults" class="lastResults" style="display:none"></div></div>
 </div>
@@ -629,11 +691,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 
 <div id="stats" class="view">
  <div class="hero"><div><h1>Estadísticas individuales</h1><p>Goleadores, asistentes y disponibilidad.</p></div></div>
- <div class="grid g3"><div class="card tablewrap"><h3>⚽ Goleadores</h3><table><thead><tr><th>#</th><th>Jugador</th><th>Club</th><th>G</th></tr></thead><tbody id="scorers"></tbody></table></div><div class="card tablewrap"><h3>🎯 Asistencias</h3><table><thead><tr><th>#</th><th>Jugador</th><th>Club</th><th>A</th></tr></thead><tbody id="assists"></tbody></table></div><div class="card"><h3>🏥 Lesionados</h3><div id="injuries"></div></div></div>
+ <div class="grid g3"><div class="card tablewrap"><h3>Goleadores</h3><table><thead><tr><th>#</th><th>Jugador</th><th>Club</th><th>G</th></tr></thead><tbody id="scorers"></tbody></table></div><div class="card tablewrap"><h3>Asistencias</h3><table><thead><tr><th>#</th><th>Jugador</th><th>Club</th><th>A</th></tr></thead><tbody id="assists"></tbody></table></div><div class="card"><h3>Lesionados</h3><div id="injuries"></div></div></div>
 </div>
 
 <div id="market" class="view">
- <div class="hero"><div><h1>Mercado entre temporadas</h1><p>Configura la lógica del mercado o deja a la IA resolver el verano.</p></div><div class="actions"><button class="btn warn" id="generateOffers">🔄 Nuevas propuestas</button><button class="btn primary" id="autoMarket">🤖 Mercado automático</button><button class="btn good" id="closeMarket">Cerrar mercado e iniciar temporada</button></div></div>
+ <div class="hero"><div><h1>Mercado entre temporadas</h1><p>Configura la lógica del mercado o deja a la IA resolver el verano.</p></div><div class="actions"><button class="btn warn" id="generateOffers">Nuevas propuestas</button><button class="btn primary" id="autoMarket">Mercado automático</button><button class="btn good" id="closeMarket">Cerrar mercado e iniciar temporada</button></div></div>
  <div id="draftPanel" class="draftPanel" style="display:none"></div>
  <div class="marketRules">
    <button class="marketRule active" type="button" data-market-mode="coherent"><b>🧠 Coherente</b><span>Clubes fichan según nivel, necesidades, presupuesto, ascensos y descensos.</span></button>
@@ -659,48 +721,48 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </div>
 
 <div id="history" class="view">
- <div class="hero"><div><h1>Historia y palmarés</h1><p>Tablas finales, campeones, finalistas, ascensos, descensos y archivo completo.</p></div><div class="saveTools"><button class="btn" id="saveBtn">💾 Guardar ahora</button><button class="btn" id="loadBtn">↺ Cargar último</button><button class="btn" id="exportBtn">Exportar JSON</button><button class="btn" id="importBtn">Importar JSON</button><input id="importFile" type="file" accept="application/json,.json"></div></div>
+ <div class="hero"><div><h1>Historia y palmarés</h1><p>Tablas finales, campeones, finalistas, ascensos, descensos y archivo completo.</p></div><div class="saveTools"><button class="btn" id="saveBtn">Guardar ahora</button><button class="btn" id="loadBtn">Cargar último</button><button class="btn" id="exportBtn">Exportar JSON</button><button class="btn" id="importBtn">Importar JSON</button><input id="importFile" type="file" accept="application/json,.json"></div></div>
  <div class="palmaresGrid">
-   <div class="card"><h3>🏆 Palmarés de clubes</h3><div id="palmaresTable"></div></div>
-   <div class="card"><h3>📌 Grandes hitos</h3><div id="historyHighlights"></div></div>
+   <div class="card"><h3>Palmarés de clubes</h3><div id="palmaresTable"></div></div>
+   <div class="card"><h3>Grandes hitos</h3><div id="historyHighlights"></div></div>
  </div>
- <div class="card vm15Panel"><h3>🗺️ El universo por épocas</h3><div id="vm15UniverseEpochs"></div></div><div id="seasonArchive"></div>
+ <div class="card vm15Panel"><h3>El universo por épocas</h3><div id="vm15UniverseEpochs"></div></div><div id="seasonArchive"></div>
 </div>
 
 <div id="records" class="view">
  <div class="hero"><div><h1>Récords del universo</h1><p>Dinastías, sequías, rachas, equipos legendarios y marcas difíciles de batir.</p></div></div>
- <div class="card vm15Panel"><h3>🔥 Las grandes rachas del fútbol</h3><p class="muted tiny">Rachas de temporadas calculadas desde T1; rachas exactas de partidos solo desde las temporadas cuyos marcadores se conservan.</p><div id="vm15Streaks" class="vm15RecordGrid"></div></div>
- <div class="card vm15Panel"><h3>🔎 Historias que descubrir</h3><p class="muted tiny">Curiosidades verificadas con tus clasificaciones, finales de Copa y cara a cara. Cambian cuando avanza el universo.</p><div id="vm15Discoveries" class="vm15RecordGrid"></div></div>
- <div class="card vm15Panel"><h3>🏟️ Récords comparativos de clubes</h3><p class="muted tiny">Datos de todas las temporadas completas que conserva tu partida; se actualizan al jugar más años. Para los mínimos se indican los criterios de participación.</p><div id="vm152ClubLeaders" class="vm15RecordGrid"></div></div>
- <div class="card vm15Panel"><h3>📉 Extremos históricos</h3><div id="vm15SeasonExtremes" class="vm15RecordGrid"></div></div>
+ <div class="card vm15Panel"><h3>Las grandes rachas del fútbol</h3><p class="muted tiny">Rachas de temporadas calculadas desde T1; rachas exactas de partidos solo desde las temporadas cuyos marcadores se conservan.</p><div id="vm15Streaks" class="vm15RecordGrid"></div></div>
+ <div class="card vm15Panel"><h3>Historias que descubrir</h3><p class="muted tiny">Curiosidades verificadas con tus clasificaciones, finales de Copa y cara a cara. Cambian cuando avanza el universo.</p><div id="vm15Discoveries" class="vm15RecordGrid"></div></div>
+ <div class="card vm15Panel"><h3>Récords comparativos de clubes</h3><p class="muted tiny">Datos de todas las temporadas completas que conserva tu partida; se actualizan al jugar más años. Para los mínimos se indican los criterios de participación.</p><div id="vm152ClubLeaders" class="vm15RecordGrid"></div></div>
+ <div class="card vm15Panel"><h3>Extremos históricos</h3><div id="vm15SeasonExtremes" class="vm15RecordGrid"></div></div>
  <div class="grid g2"><div class="card"><h3>Clubes</h3><div id="clubRecords"></div></div><div class="card"><h3>Partidos</h3><div id="matchRecords"></div></div><div class="card"><h3>Jugadores — temporada</h3><div id="seasonPlayerRecords"></div></div><div class="card"><h3>Jugadores — carrera</h3><div id="careerRecords"></div></div></div>
 </div>
 
 <div id="hof" class="view">
  <div class="hero"><div><h1>Hall of Fame</h1><p>Dinastías, leyendas, ranking deportivo y rivalidades con historia.</p></div></div>
- <div class="card vm15Panel"><div class="vm15Flex"><div><h3>📊 Ranking ELO de clubes</h3><p class="muted tiny">Índice estimado por temporadas: utiliza posiciones, puntos, división y diferencia de goles de todo tu histórico. No pretende reconstruir un ELO partido a partido.</p></div><div class="vm15Pills" id="vm15EloControls"><button class="vm15Mode active" data-vm15-elo="now">Actual</button><button class="vm15Mode" data-vm15-elo="average">Histórico</button><button class="vm15Mode" data-vm15-elo="peak">Pico</button></div></div><div id="vm15EloRanking"></div></div>
- <div class="card vm15Panel"><h3>🏛️ Eras doradas y oscuras</h3><p class="muted tiny">Las cuatro mejores y peores temporadas consecutivas de cada club, según resultados y división.</p><div id="vm15EraLeaders"></div></div>
- <div class="grid g2"><div class="card"><h3>🌟 Leyendas</h3><div id="hofList"></div></div><div class="card"><h3>⚔️ Rivalidades históricas</h3><div id="rivalries"></div></div></div>
+ <div class="card vm15Panel"><div class="vm15Flex"><div><h3>Ranking ELO de clubes</h3><p class="muted tiny">Índice estimado por temporadas: utiliza posiciones, puntos, división y diferencia de goles de todo tu histórico. No pretende reconstruir un ELO partido a partido.</p></div><div class="vm15Pills" id="vm15EloControls"><button class="vm15Mode active" data-vm15-elo="now">Actual</button><button class="vm15Mode" data-vm15-elo="average">Histórico</button><button class="vm15Mode" data-vm15-elo="peak">Pico</button></div></div><div id="vm15EloRanking"></div></div>
+ <div class="card vm15Panel"><h3>Eras doradas y oscuras</h3><p class="muted tiny">Las cuatro mejores y peores temporadas consecutivas de cada club, según resultados y división.</p><div id="vm15EraLeaders"></div></div>
+ <div class="grid g2"><div class="card"><h3>Leyendas</h3><div id="hofList"></div></div><div class="card"><h3>Rivalidades históricas</h3><div id="rivalries"></div></div></div>
 </div>
 
 </section></main>
 
 <div class="vm-more-backdrop" id="vmMoreBackdrop" aria-hidden="true"><div class="vm-more-sheet"><div class="vm-sheet-handle"></div><div class="vm-more-head"><b>Más</b><button class="btn" id="vmCloseMore" type="button">Cerrar</button></div><div class="vm-more-grid">
-<button class="vm-more-item" data-vm-view="market" type="button">⇄ Mercado<span>Fichajes entre temporadas</span></button>
-<button class="vm-more-item" data-vm-view="teams" type="button">🛡️ Clubes<span>Fichas, palmarés y entrenadores</span></button>
-<button class="vm-more-item" data-vm-view="players" type="button">👥 Plantillas<span>Jugadores y carreras</span></button>
-<button class="vm-more-item" data-vm-view="stats" type="button">⚽ Rendimiento<span>Goles, asistencias y lesiones</span></button>
-<button class="vm-more-item" data-vm-view="history" type="button">📚 Historia<span>Temporadas y palmarés</span></button>
-<button class="vm-more-item" data-vm-view="records" type="button">👑 Récords<span>Clubes y jugadores</span></button>
-<button class="vm-more-item" data-vm-view="hof" type="button">🌟 Hall of Fame<span>Leyendas y rivalidades</span></button>
-<button class="vm-more-item" data-vm-view="setup" type="button">⚙️ Configuración<span>Reglas, modos y backup</span></button>
+<button class="vm-more-item" data-vm-view="market" type="button">Mercado<span>Fichajes entre temporadas</span></button>
+<button class="vm-more-item" data-vm-view="teams" type="button">Clubes<span>Fichas, palmarés y entrenadores</span></button>
+<button class="vm-more-item" data-vm-view="players" type="button">Plantillas<span>Jugadores y carreras</span></button>
+<button class="vm-more-item" data-vm-view="stats" type="button">Rendimiento<span>Goles, asistencias y lesiones</span></button>
+<button class="vm-more-item" data-vm-view="history" type="button">Historia<span>Temporadas y palmarés</span></button>
+<button class="vm-more-item" data-vm-view="records" type="button">Récords<span>Clubes y jugadores</span></button>
+<button class="vm-more-item" data-vm-view="hof" type="button">Hall of Fame<span>Leyendas y rivalidades</span></button>
+<button class="vm-more-item" data-vm-view="setup" type="button">Configuración<span>Reglas, modos y backup</span></button>
 </div><div class="vm-storage" id="vmStorageInfo">Guardado local: comprobando…</div></div></div>
 <nav class="vm-tabbar" aria-label="Navegación principal">
-<button class="vm-tab active" data-vm-view="dashboard" type="button"><span class="ico">⌂</span><span>Inicio</span></button>
-<button class="vm-tab" data-vm-view="league" type="button"><span class="ico">⚽</span><span>Jugar</span></button>
-<button class="vm-tab" data-vm-view="tables" type="button"><span class="ico">▤</span><span>Tabla</span></button>
-<button class="vm-tab" data-vm-view="cup" type="button"><span class="ico">🏆</span><span>Copa</span></button>
-<button class="vm-tab" id="vmMoreBtn" type="button"><span class="ico">•••</span><span>Más</span></button>
+<button class="vm-tab active" data-vm-view="dashboard" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></span><span>Inicio</span></button>
+<button class="vm-tab" data-vm-view="league" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-2 5h-4l-2-5zM12 3v4m9 6-5-3m-6 5-3 5m7-5 3 5M3 13l5-3"/></svg></span><span>Jugar</span></button>
+<button class="vm-tab" data-vm-view="tables" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 9h16M4 14h16M9 4v16"/></svg></span><span>Tabla</span></button>
+<button class="vm-tab" data-vm-view="cup" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6c0 3-2 5-5 5s-5-2-5-5zM7 5H3v2c0 3 2 5 5 5M17 5h4v2c0 3-2 5-5 5M12 14v5M7 21h10"/></svg></span><span>Copa</span></button>
+<button class="vm-tab" id="vmMoreBtn" type="button"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span>Más</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -1446,10 +1508,10 @@ function renderClubProfile(t){
  const root=$('#clubProfile');if(!root||!t)return;const hon=clubHonours(t),rows=clubSeasonRows(t),leg=clubLegends(t),coach=t.coach||makeCoach(t.ovr),recentTransfers=(world.transferRecords||[]).filter(x=>x.sellerId===t.id||x.buyerId===t.id).slice(-8).reverse();
  root.innerHTML=`<div class="card"><div class="clubProfileHead">${crestHtml(t,true)}<div class="clubIdentity"><h2>${esc(t.name)}</h2><p>${currentClubDivision(t)} · presupuesto ${t.budget.toFixed(1)}M · plantilla ${t.players.length}</p><div class="clubFacts"><span class="clubFact">OVR ${Math.round(squadAverage(t))}</span><span class="clubFact">ATA ${t.atk}</span><span class="clubFact">DEF ${t.def}</span><span class="clubFact">${t.players.filter(p=>p.injury).length} lesionados</span></div><div class="uploadCrest"><button class="btn" id="uploadCrestBtn">🖼️ Elegir escudo</button><button class="btn" id="removeCrestBtn" ${t.crest?'':'disabled'}>Quitar</button><input type="file" id="crestFile" accept="image/*"></div></div><div class="actions"><button class="btn" id="editClubName">✏️ Renombrar</button></div></div>
  <div class="clubStatsGrid"><div class="clubStat"><b>🏆 ${hon.league}</b><span>Ligas</span></div><div class="clubStat"><b>🥇 ${hon.cup}</b><span>Copas</span></div><div class="clubStat"><b>🥈 ${hon.finals}</b><span>Finales Copa</span></div><div class="clubStat"><b>↑ ${hon.promotions}</b><span>Ascensos</span></div><div class="clubStat"><b>↓ ${hon.relegations}</b><span>Descensos</span></div><div class="clubStat"><b>${hon.best&&hon.best<99?'#'+hon.best:'—'}</b><span>Mejor puesto D1</span></div></div></div>
- <div class="clubProfileGrid" style="margin-top:14px"><div class="card"><h3>📈 Historial de Liga</h3><div class="clubHistoryTable tablewrap"><table><thead><tr><th>T</th><th>Div.</th><th>Pos</th><th>Pts</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th></tr></thead><tbody>${rows.length?rows.slice().reverse().map(r=>`<tr><td>${r.season}</td><td>${r.div==='Primera'?'D1':'D2'}</td><td><b>${r.pos}</b></td><td>${r.pts}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td></tr>`).join(''):'<tr><td colspan="9">Sin temporadas cerradas</td></tr>'}</tbody></table></div></div>
- <div class="grid"><div class="card"><h3>🧠 Entrenador</h3><div class="coachCard"><div class="coachAvatar">🧥</div><div><input id="coachName" value="${esc(coach.name)}" style="margin:0"><div class="formrow" style="margin:7px 0 0"><label>Estilo<select id="coachStyle"><option ${coach.style==='Equilibrado'?'selected':''}>Equilibrado</option><option ${coach.style==='Ofensivo'?'selected':''}>Ofensivo</option><option ${coach.style==='Defensivo'?'selected':''}>Defensivo</option><option ${coach.style==='Presión'?'selected':''}>Presión</option><option ${coach.style==='Cantera'?'selected':''}>Cantera</option></select></label><label>Rating<input id="coachRating" type="number" min="50" max="95" value="${coach.rating}"></label></div><div class="coachImpact">Influye en ATA/DEF y, con estilo Cantera, en progresión juvenil.</div></div></div></div>
- <div class="card"><h3>🌟 Leyendas del club</h3><div class="trophyrow"><span>Máximo goleador</span><b>${leg.goals?esc(leg.goals.name)+' · '+leg.goals.clubCareer[t.id].goals:'—'}</b></div><div class="trophyrow"><span>Máximo asistente</span><b>${leg.assists?esc(leg.assists.name)+' · '+leg.assists.clubCareer[t.id].assists:'—'}</b></div><div class="trophyrow"><span>Más temporadas</span><b>${leg.seasons?esc(leg.seasons.name)+' · '+leg.seasons.clubCareer[t.id].seasons:'—'}</b></div></div></div></div>
- <div class="card" style="margin-top:14px"><h3>💸 Últimos movimientos</h3>${recentTransfers.length?recentTransfers.map(x=>`<div class="news">${x.buyerId===t.id?'⬅️':'➡️'} ${esc(x.playerName)} · ${esc(x.sellerName)} → ${esc(x.buyerName)} · ${x.fee.toFixed(1)}M</div>`).join(''):'<div class="muted small">Sin movimientos registrados.</div>'}</div>`;
+ <div class="clubProfileGrid" style="margin-top:14px"><div class="card"><h3>Historial de Liga</h3><div class="clubHistoryTable tablewrap"><table><thead><tr><th>T</th><th>Div.</th><th>Pos</th><th>Pts</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th></tr></thead><tbody>${rows.length?rows.slice().reverse().map(r=>`<tr><td>${r.season}</td><td>${r.div==='Primera'?'D1':'D2'}</td><td><b>${r.pos}</b></td><td>${r.pts}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td></tr>`).join(''):'<tr><td colspan="9">Sin temporadas cerradas</td></tr>'}</tbody></table></div></div>
+ <div class="grid"><div class="card"><h3>Entrenador</h3><div class="coachCard"><div class="coachAvatar">🧥</div><div><input id="coachName" value="${esc(coach.name)}" style="margin:0"><div class="formrow" style="margin:7px 0 0"><label>Estilo<select id="coachStyle"><option ${coach.style==='Equilibrado'?'selected':''}>Equilibrado</option><option ${coach.style==='Ofensivo'?'selected':''}>Ofensivo</option><option ${coach.style==='Defensivo'?'selected':''}>Defensivo</option><option ${coach.style==='Presión'?'selected':''}>Presión</option><option ${coach.style==='Cantera'?'selected':''}>Cantera</option></select></label><label>Rating<input id="coachRating" type="number" min="50" max="95" value="${coach.rating}"></label></div><div class="coachImpact">Influye en ATA/DEF y, con estilo Cantera, en progresión juvenil.</div></div></div></div>
+ <div class="card"><h3>Leyendas del club</h3><div class="trophyrow"><span>Máximo goleador</span><b>${leg.goals?esc(leg.goals.name)+' · '+leg.goals.clubCareer[t.id].goals:'—'}</b></div><div class="trophyrow"><span>Máximo asistente</span><b>${leg.assists?esc(leg.assists.name)+' · '+leg.assists.clubCareer[t.id].assists:'—'}</b></div><div class="trophyrow"><span>Más temporadas</span><b>${leg.seasons?esc(leg.seasons.name)+' · '+leg.seasons.clubCareer[t.id].seasons:'—'}</b></div></div></div></div>
+ <div class="card" style="margin-top:14px"><h3>Últimos movimientos</h3>${recentTransfers.length?recentTransfers.map(x=>`<div class="news">${x.buyerId===t.id?'⬅️':'➡️'} ${esc(x.playerName)} · ${esc(x.sellerName)} → ${esc(x.buyerName)} · ${x.fee.toFixed(1)}M</div>`).join(''):'<div class="muted small">Sin movimientos registrados.</div>'}</div>`;
  $('#uploadCrestBtn').addEventListener('click',()=>$('#crestFile').click());$('#removeCrestBtn').addEventListener('click',()=>{t.crest=null;autosave('crest');renderClubBrowser()});
  $('#crestFile').addEventListener('change',e=>handleCrestFile(e.target.files?.[0],t));$('#editClubName').addEventListener('click',()=>{const n=prompt('Nuevo nombre del club',t.name);if(n?.trim()){const old=t.name;t.name=n.trim();syncClubRename(t,old,t.name);autosave('rename');renderClubBrowser();renderAll()}});
  $('#coachName').addEventListener('change',e=>{t.coach.name=e.target.value.trim()||t.coach.name;e.target.value=t.coach.name;autosave('coach')});$('#coachStyle').addEventListener('change',e=>{t.coach.style=e.target.value;autosave('coach')});$('#coachRating').addEventListener('change',e=>{t.coach.rating=clamp(+e.target.value||70,50,95);e.target.value=t.coach.rating;autosave('coach')});
@@ -2226,7 +2288,7 @@ function autoMarket(){
 function startNextSeason(){if(!world||world.phase!=='market')return;world.teams.forEach(t=>{vm11FillSquad(t);vm14SyncTeamRatings(t)});world.marketHistory.push({afterSeason:world.season.no,mode:marketMode(),count:world.transferRecords.filter(x=>x.season===world.season.no).length,spend:Math.round(world.transferRecords.filter(x=>x.season===world.season.no).reduce((a,x)=>a+x.fee,0)*10)/10});const m=world.config.movement,d1=sortedFromArchive('d1'),d2=sortedFromArchive('d2'),rel=d1.slice(-m).map(x=>x.id),pro=d2.slice(0,m).map(x=>x.id),newD1=world.offseason.fromD1.filter(id=>!rel.includes(id)).concat(pro),newD2=world.offseason.fromD2.filter(id=>!pro.includes(id)).concat(rel);world.phase='season';initSeason(world.season.no+1,newD1,newD2);world.news.unshift(`📅 Comienza la temporada ${world.season.no}.`);autosave('new season');if(!TESTING){renderAll();switchView('dashboard');note('Nueva temporada iniciada')}}
 function renderPlayers(){renderPlayerTeamSelect();const ts=currentEditableTeams(),t=ts.find(x=>x.id===+$('#playerTeamSelect').value)||ts[0],root=$('#playerList');if(!t){root.innerHTML='<div class="empty">Sin clubes.</div>';return}$('#playerTeamSelect').value=t.id;const q=($('#playerSearch')?.value||'').trim().toLowerCase(),pos=$('#playerPosFilter')?.value||'',status=$('#playerStatusFilter')?.value||'',sort=$('#playerSort')?.value||'pos';let list=[...t.players].filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!pos||p.pos===pos)&&(!status||(status==='fit'?!p.injury:p.injury>0)));const sorts={pos:(a,b)=>POS.indexOf(a.pos)-POS.indexOf(b.pos)||b.ovr-a.ovr,ovr:(a,b)=>b.ovr-a.ovr||b.potential-a.potential,age:(a,b)=>a.age-b.age||b.ovr-a.ovr,goals:(a,b)=>b.career.goals-a.career.goals||b.ovr-a.ovr};list.sort(sorts[sort]||sorts.pos);$('#squadSummary').textContent=`${t.players.length} jugadores · ${available(t).length} disponibles · presupuesto ${t.budget.toFixed(1)}M · XI ${vm14DynamicRatings(t,false).ovr.toFixed(1)} · plantilla ${squadAverage(t).toFixed(1)}`;if($('#playerFilterCount'))$('#playerFilterCount').textContent=`${list.length}/${t.players.length}`;root.innerHTML='';list.forEach(p=>{vm14EnsureDevelopment(p);const row=document.createElement('div');row.className='playerrow';row.innerHTML=`<input class="pn" value="${esc(p.name)}" maxlength="32"><select class="pp">${POS.map(x=>`<option ${x===p.pos?'selected':''}>${x}</option>`).join('')}</select><input class="pa" type="number" min="16" max="45" value="${p.age}"><input class="po" type="number" min="40" max="99" value="${p.ovr}"><span class="${p.injury?'pillBad':'pillGood'}">${p.injury?'Lesión '+p.injury+'p':'Disponible'} · ${vm14DevLabel(p,t)} · POT ${p.potential}</span><span>${p.career.goals}</span><span>${p.career.assists}</span><span class="valueText">${playerValue(p).toFixed(1)}M</span>`;row.querySelector('.pn').addEventListener('change',e=>{p.name=e.target.value.trim()||p.name;e.target.value=p.name;if(world)autosave('player edit')});row.querySelector('.pp').addEventListener('change',e=>{p.pos=e.target.value;vm14SyncTeamRatings(t);if(world)autosave('player edit');renderPlayers()});row.querySelector('.pa').addEventListener('change',e=>{p.age=clamp(parseInt(e.target.value)||24,16,45);vm14EnsureDevelopment(p);e.target.value=p.age;if(world)autosave('player edit');renderPlayers()});row.querySelector('.po').addEventListener('change',e=>{p.ovr=clamp(parseInt(e.target.value)||70,40,99);p.potential=Math.max(p.potential,p.ovr);vm14SyncTeamRatings(t);e.target.value=p.ovr;if(world)autosave('player edit');renderPlayers()});root.appendChild(row)});if(!list.length)root.innerHTML='<div class="empty">No hay jugadores con estos filtros.</div>'}
 function renderClubBrowser(){const browser=$('#clubBrowser'),setup=$('#clubSetupEditor');if(!browser||!setup)return;if(!world){browser.classList.remove('active');setup.style.display='block';return}setup.style.display='none';browser.classList.add('active');const select=$('#clubProfileSelect'),picker=$('#clubPicker');if(!clubProfileId||!team(clubProfileId))clubProfileId=world.teams[0]?.id;select.innerHTML='';picker.innerHTML='';[...world.teams].sort((a,b)=>a.name.localeCompare(b.name)).forEach(t=>{const r=vm14DynamicRatings(t,false);select.insertAdjacentHTML('beforeend',`<option value="${t.id}" ${t.id===clubProfileId?'selected':''}>${esc(t.name)}</option>`);const b=document.createElement('button');b.type='button';b.className='clubTile '+(t.id===clubProfileId?'active':'');b.innerHTML=`${crestHtml(t)}<span style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</b><span class="muted tiny">${currentClubDivision(t)} · XI ${Math.round(r.ovr)}</span></span>`;b.addEventListener('click',()=>{clubProfileId=t.id;renderClubBrowser()});picker.appendChild(b)});renderClubProfile(team(clubProfileId))}
-function renderClubProfile(t){const root=$('#clubProfile');if(!root||!t)return;const hon=clubHonours(t),rows=clubSeasonRows(t),leg=clubLegends(t),coach=t.coach||makeCoach(t.ovr),recentTransfers=(world.transferRecords||[]).filter(x=>x.sellerId===t.id||x.buyerId===t.id).slice(-8).reverse(),r=vm14DynamicRatings(t,false),plan=world.phase==='market'?(world.marketPlans?.[t.id]||vm14PlanFor(t)):null;root.innerHTML=`<div class="card"><div class="clubProfileHead">${crestHtml(t,true)}<div class="clubIdentity"><h2>${esc(t.name)}</h2><p>${currentClubDivision(t)} · presupuesto ${t.budget.toFixed(1)}M · plantilla ${t.players.length}</p><div class="clubFacts"><span class="clubFact">XI ${r.ovr.toFixed(1)}</span><span class="clubFact">ATA ${Math.round(r.atk)}</span><span class="clubFact">DEF ${Math.round(r.def)}</span><span class="clubFact">Plantilla ${squadAverage(t).toFixed(1)}</span><span class="clubFact">${t.players.filter(p=>p.injury).length} lesionados</span>${plan?`<span class="clubFact">Plan: ${esc(plan.type)}</span>`:''}</div><div class="uploadCrest"><button class="btn" id="uploadCrestBtn">🖼️ Elegir escudo</button><button class="btn" id="removeCrestBtn" ${t.crest?'':'disabled'}>Quitar</button><input type="file" id="crestFile" accept="image/*"></div></div><div class="actions"><button class="btn" id="editClubName">✏️ Renombrar</button></div></div><div class="clubStatsGrid"><div class="clubStat"><b>🏆 ${hon.league}</b><span>Ligas</span></div><div class="clubStat"><b>🥇 ${hon.cup}</b><span>Copas</span></div><div class="clubStat"><b>🥈 ${hon.finals}</b><span>Finales Copa</span></div><div class="clubStat"><b>↑ ${hon.promotions}</b><span>Ascensos</span></div><div class="clubStat"><b>↓ ${hon.relegations}</b><span>Descensos</span></div><div class="clubStat"><b>${hon.best&&hon.best<99?hon.best+'º':'—'}</b><span>Mejor Liga</span></div></div><div class="clubProfileGrid" style="margin-top:14px"><div class="card"><h3>📈 Historial de Liga</h3><div class="clubHistoryTable tablewrap"><table><thead><tr><th>T</th><th>Div.</th><th>Pos</th><th>Pts</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th></tr></thead><tbody>${rows.length?rows.slice().reverse().map(r=>`<tr><td>${r.season}</td><td>${r.div==='Primera'?'D1':'D2'}</td><td><b>${r.pos}</b></td><td>${r.pts}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td></tr>`).join(''):'<tr><td colspan="9">Sin temporadas cerradas</td></tr>'}</tbody></table></div></div><div><div class="card"><h3>🧠 Entrenador <span class="vm142CoachHint">editable</span></h3>
+function renderClubProfile(t){const root=$('#clubProfile');if(!root||!t)return;const hon=clubHonours(t),rows=clubSeasonRows(t),leg=clubLegends(t),coach=t.coach||makeCoach(t.ovr),recentTransfers=(world.transferRecords||[]).filter(x=>x.sellerId===t.id||x.buyerId===t.id).slice(-8).reverse(),r=vm14DynamicRatings(t,false),plan=world.phase==='market'?(world.marketPlans?.[t.id]||vm14PlanFor(t)):null;root.innerHTML=`<div class="card"><div class="clubProfileHead">${crestHtml(t,true)}<div class="clubIdentity"><h2>${esc(t.name)}</h2><p>${currentClubDivision(t)} · presupuesto ${t.budget.toFixed(1)}M · plantilla ${t.players.length}</p><div class="clubFacts"><span class="clubFact">XI ${r.ovr.toFixed(1)}</span><span class="clubFact">ATA ${Math.round(r.atk)}</span><span class="clubFact">DEF ${Math.round(r.def)}</span><span class="clubFact">Plantilla ${squadAverage(t).toFixed(1)}</span><span class="clubFact">${t.players.filter(p=>p.injury).length} lesionados</span>${plan?`<span class="clubFact">Plan: ${esc(plan.type)}</span>`:''}</div><div class="uploadCrest"><button class="btn" id="uploadCrestBtn">🖼️ Elegir escudo</button><button class="btn" id="removeCrestBtn" ${t.crest?'':'disabled'}>Quitar</button><input type="file" id="crestFile" accept="image/*"></div></div><div class="actions"><button class="btn" id="editClubName">✏️ Renombrar</button></div></div><div class="clubStatsGrid"><div class="clubStat"><b>🏆 ${hon.league}</b><span>Ligas</span></div><div class="clubStat"><b>🥇 ${hon.cup}</b><span>Copas</span></div><div class="clubStat"><b>🥈 ${hon.finals}</b><span>Finales Copa</span></div><div class="clubStat"><b>↑ ${hon.promotions}</b><span>Ascensos</span></div><div class="clubStat"><b>↓ ${hon.relegations}</b><span>Descensos</span></div><div class="clubStat"><b>${hon.best&&hon.best<99?hon.best+'º':'—'}</b><span>Mejor Liga</span></div></div><div class="clubProfileGrid" style="margin-top:14px"><div class="card"><h3>Historial de Liga</h3><div class="clubHistoryTable tablewrap"><table><thead><tr><th>T</th><th>Div.</th><th>Pos</th><th>Pts</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th></tr></thead><tbody>${rows.length?rows.slice().reverse().map(r=>`<tr><td>${r.season}</td><td>${r.div==='Primera'?'D1':'D2'}</td><td><b>${r.pos}</b></td><td>${r.pts}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td></tr>`).join(''):'<tr><td colspan="9">Sin temporadas cerradas</td></tr>'}</tbody></table></div></div><div><div class="card"><h3>Entrenador <span class="vm142CoachHint">editable</span></h3>
 <form id="vm142CoachForm" class="vm142CoachForm">
  <div class="vm142CoachFields"><label>Nombre<input id="vm142CoachName" name="coach-name" maxlength="60" autocomplete="off" value="${esc(coach.name)}" required></label>
  <label>Edad<input id="vm142CoachAge" type="number" inputmode="numeric" min="25" max="85" value="${coach.age}" required></label>
@@ -2235,7 +2297,7 @@ function renderClubProfile(t){const root=$('#clubProfile');if(!root||!t)return;c
  <div class="vm142CoachButtons"><button class="btn good" type="submit" id="vm142CoachSave">💾 Guardar cambios</button><button class="btn" type="button" id="vm142CoachReplace">↻ Sustituir entrenador</button></div>
  <p class="muted tiny" style="margin:8px 0 0">Puedes mejorar al técnico actual o escribir un nombre nuevo y sustituirlo. El cambio afecta desde el siguiente partido; las temporadas anteriores no se modifican.</p>
  ${t.coachHistory?.length?`<div class="muted tiny vm142CoachHistory">Anterior: ${esc(t.coachHistory[t.coachHistory.length-1].name)} (T${t.coachHistory[t.coachHistory.length-1].toSeason})</div>`:''}
- </form></div><div class="card" style="margin-top:14px"><h3>⭐ Leyendas</h3><div class="recordrow"><span>Goleador</span><b>${leg.goals?esc(leg.goals.name)+' · '+leg.goals.clubCareer[t.id].goals:'—'}</b></div><div class="recordrow"><span>Asistente</span><b>${leg.assists?esc(leg.assists.name)+' · '+leg.assists.clubCareer[t.id].assists:'—'}</b></div><div class="recordrow"><span>Permanencia</span><b>${leg.seasons?esc(leg.seasons.name)+' · '+leg.seasons.clubCareer[t.id].seasons+' T':'—'}</b></div></div></div></div><div class="card" style="margin-top:14px"><h3>🔁 Últimos movimientos</h3>${recentTransfers.length?recentTransfers.map(x=>`<div class="trophyrow"><span>${esc(x.playerName)} · ${x.sellerId===t.id?'sale':'llega'}${x.swapId?' · intercambio':''}</span><b>${x.fee.toFixed(1)}M · T${x.season}</b></div>`).join(''):'<div class="muted small">Sin traspasos registrados.</div>'}</div></div>`;bindClubProfileActions(t)}
+ </form></div><div class="card" style="margin-top:14px"><h3>⭐ Leyendas</h3><div class="recordrow"><span>Goleador</span><b>${leg.goals?esc(leg.goals.name)+' · '+leg.goals.clubCareer[t.id].goals:'—'}</b></div><div class="recordrow"><span>Asistente</span><b>${leg.assists?esc(leg.assists.name)+' · '+leg.assists.clubCareer[t.id].assists:'—'}</b></div><div class="recordrow"><span>Permanencia</span><b>${leg.seasons?esc(leg.seasons.name)+' · '+leg.seasons.clubCareer[t.id].seasons+' T':'—'}</b></div></div></div></div><div class="card" style="margin-top:14px"><h3>Últimos movimientos</h3>${recentTransfers.length?recentTransfers.map(x=>`<div class="trophyrow"><span>${esc(x.playerName)} · ${x.sellerId===t.id?'sale':'llega'}${x.swapId?' · intercambio':''}</span><b>${x.fee.toFixed(1)}M · T${x.season}</b></div>`).join(''):'<div class="muted small">Sin traspasos registrados.</div>'}</div></div>`;bindClubProfileActions(t)}
 function bindClubProfileActions(t){const up=$('#uploadCrestBtn'),rm=$('#removeCrestBtn'),file=$('#crestFile'),edit=$('#editClubName');if(up&&file)up.addEventListener('click',()=>file.click());if(rm)rm.addEventListener('click',()=>{t.crest=null;autosave('crest');renderClubBrowser()});if(file)file.addEventListener('change',e=>handleCrestFile(e.target.files?.[0],t));if(edit)edit.addEventListener('click',()=>{const n=prompt('Nuevo nombre del club',t.name);if(n?.trim()){const old=t.name;t.name=n.trim();syncClubRename(t,old,t.name);autosave('rename');renderClubBrowser();renderAll()}});vm142BindCoachEditor(t)}
 /* ---------- VM 1.4.2: COACH EDITOR ---------- */
 function vm142ReadCoachFields(){
@@ -2679,12 +2741,12 @@ function vm15ClubTimeline(t){const rows=vm15ClubRows(t.id),elo=vm15EloData().get
  const cupLine=r=>`Vencedor contra ${r.cupFinalistName||'finalista no registrado'}`;
  const cupRunnerLine=r=>`Subcampeón contra ${r.cupWinnerName||'campeón no registrado'}`;
  const h2h=vm15H2hForClub(t.id).filter(x=>x.games>=8),nemesis=[...h2h].sort((a,b)=>a.edge-b.edge)[0],favorite=[...h2h].sort((a,b)=>b.edge-a.edge)[0];
- return `<div class="vm15ClubSection"><h3>📖 Crónica histórica</h3><div class="vm15Facts"><span class="vm15Fact">Índice ${elo?.elo||1500}</span><span class="vm15Fact">Pico ${elo?.peak||1500}</span><span class="vm15Fact">D1: ${rows.filter(x=>x.div==='d1').length} T</span><span class="vm15Fact">Mejor racha D1: ${d1.length} T</span><span class="vm15Fact">Podio: ${pod.length} T</span><span class="vm15Fact">Sin Liga: ${drought.current} T</span></div><h3 style="margin-top:15px">🏟️ Trayectoria, T${rows[0].season}–T${rows[rows.length-1].season}</h3>${vm152ClubSeasonChart(t.id,rows)}${vm152ClubCompare(t.id)}
+ return `<div class="vm15ClubSection"><h3>Crónica histórica</h3><div class="vm15Facts"><span class="vm15Fact">Índice ${elo?.elo||1500}</span><span class="vm15Fact">Pico ${elo?.peak||1500}</span><span class="vm15Fact">D1: ${rows.filter(x=>x.div==='d1').length} T</span><span class="vm15Fact">Mejor racha D1: ${d1.length} T</span><span class="vm15Fact">Podio: ${pod.length} T</span><span class="vm15Fact">Sin Liga: ${drought.current} T</span></div><h3 style="margin-top:15px">Trayectoria, T${rows[0].season}–T${rows[rows.length-1].season}</h3>${vm152ClubSeasonChart(t.id,rows)}${vm152ClubCompare(t.id)}
  ${best?`<div class="vm15Event"><strong>☀️ Edad de oro</strong><em>T${best.start}–T${best.end} · ${best.league} ligas, ${best.cup} copas</em></div>`:''}
  ${worst?`<div class="vm15Event"><strong>🌑 Años difíciles</strong><em>T${worst.start}–T${worst.end} · ${worst.d1} temporadas en D1</em></div>`:''}
  <details style="margin-top:12px"><summary>🏆 Ligas ganadas (${champions.length}) y subcampeonatos (${second.length})</summary>${formatEvents(champions,'🏆',champLine)}${formatEvents(second,'🥈',silverLine)}</details>
  <details style="margin-top:12px"><summary>🥇 Copas (${cw.length}) y finales perdidas (${cf.length})</summary>${formatEvents(cw,'🏆',cupLine)}${formatEvents(cf,'🥈',cupRunnerLine)}</details>
- ${nemesis||favorite?`<h3 style="margin-top:15px">⚔️ Rivales de toda la vida</h3>${nemesis?`<div class="vm15Event"><strong>Pesadilla: ${esc(vm15DisplayClub(nemesis.id))}</strong><em>${nemesis.w}V · ${nemesis.d}E · ${nemesis.l}D</em></div>`:''}${favorite&&favorite.id!==nemesis?.id?`<div class="vm15Event"><strong>Cliente favorito: ${esc(vm15DisplayClub(favorite.id))}</strong><em>${favorite.w}V · ${favorite.d}E · ${favorite.l}D</em></div>`:''}`:''}
+ ${nemesis||favorite?`<h3 style="margin-top:15px">Rivales de toda la vida</h3>${nemesis?`<div class="vm15Event"><strong>Pesadilla: ${esc(vm15DisplayClub(nemesis.id))}</strong><em>${nemesis.w}V · ${nemesis.d}E · ${nemesis.l}D</em></div>`:''}${favorite&&favorite.id!==nemesis?.id?`<div class="vm15Event"><strong>Cliente favorito: ${esc(vm15DisplayClub(favorite.id))}</strong><em>${favorite.w}V · ${favorite.d}E · ${favorite.l}D</em></div>`:''}`:''}
  </div>`;
 }
 /* Compact dedicated validation: history is a real derivation of stored facts. */
@@ -2817,8 +2879,8 @@ function vm151AwardMarkup(a,featured=false){return `<article class="vm151Badge $
  <div class="vm151BadgeTop"><span class="vm151BadgeIcon" aria-hidden="true">${a.icon}</span><span class="vm151BadgeKind">${a.group==='titulos'?'PALMARÉS':a.group==='rachas'?'RACHA':a.group==='rivalidades'?'RIVALIDAD':'HISTORIA'}</span></div>
  <div class="vm151BadgeTitle">${esc(a.title)}</div><div class="vm151BadgeValue">${esc(a.value)}</div><div class="vm151BadgeYears">${esc(a.detail)}</div></article>`;}
 function vm151AchievementsHtml(t){const awards=vm151ClubAwards(t),visible=awards.slice(0,8),hidden=awards.slice(8);
- if(!awards.length)return `<section class="vm151Achievements"><div class="vm151Heading"><h3>🎖️ Hazañas y legado</h3></div><p class="muted tiny">Las insignias aparecerán cuando este club complete temporadas.</p></section>`;
- const tier=awards[0],header=`<div class="vm151Heading"><div><h3>🎖️ Hazañas y legado</h3><p>Reconocimientos reales de la historia del club · hasta T${vm15Seasons().at(-1)?.season||0}</p></div><div class="vm151BadgeCount">${awards.length} insignias</div></div>`;
+ if(!awards.length)return `<section class="vm151Achievements"><div class="vm151Heading"><h3>Hazañas y legado</h3></div><p class="muted tiny">Las insignias aparecerán cuando este club complete temporadas.</p></section>`;
+ const tier=awards[0],header=`<div class="vm151Heading"><div><h3>Hazañas y legado</h3><p>Reconocimientos reales de la historia del club · hasta T${vm15Seasons().at(-1)?.season||0}</p></div><div class="vm151BadgeCount">${awards.length} insignias</div></div>`;
  return `<section class="vm151Achievements">${header}<div class="vm151Badges">${visible.map((a,i)=>vm151AwardMarkup(a,i<2)).join('')}</div>${hidden.length?`<details class="vm151More"><summary>Ver otras ${hidden.length} hazañas <span>⌄</span></summary><div class="vm151Badges">${hidden.map(a=>vm151AwardMarkup(a)).join('')}</div></details>`:''}</section>`;
 }
 const vm151BaseClubProfile=renderClubProfile;
@@ -2853,12 +2915,12 @@ function vm152ClubSeasonChart(id,rows){
   const league=r.champion?'champion':r.div;
   const h=Math.max(18,Math.min(70,Math.round((r.div==='d1'?32:14)+((r.total-r.pos)/Math.max(1,r.total-1))*36)));
   const desc=`T${r.season}, ${r.div==='d1'?'Primera':'Segunda'}, puesto ${r.pos}, ${r.pts} puntos${r.cupWinner?', campeón de Copa':r.cupFinalist?', finalista de Copa':''}`;
-  return `<button type="button" class="vm152SeasonCol" data-vm152-index="${i}" aria-label="${esc(desc)}" title="${esc(desc)}"><span class="vm152Bar" style="height:${h}px;--leagueColor:${VM152_COLORS[league]}"><span class="vm152LeagueHalf"></span><span class="vm152CupHalf" style="--cupColor:${cup?VM152_COLORS[cup==='winner'?'cupWinner':'cupRunner']:'#293849'}"></span></span><span class="vm152Year">T${r.season}</span></button>`;
+  return `<button type="button" class="vm152SeasonCol" data-vm152-index="${i}" aria-label="${esc(desc)}" title="${esc(desc)}"><span class="vm152Bar" style="height:70px;--leagueHeight:${h}px;--cupHeight:${cup==='winner'?70:cup==='runner'?44:5}px;--leagueColor:${VM152_COLORS[league]}"><span class="vm152LeagueHalf"></span><span class="vm152CupHalf" style="--cupColor:${cup?VM152_COLORS[cup==='winner'?'cupWinner':'cupRunner']:'#293849'}"></span></span><span class="vm152Year">T${r.season}</span></button>`;
  }).join('');
- return `<div class="vm152SeasonChart" data-vm152-team="${id}"><div class="vm152ChartHead"><div class="vm152Picked" aria-live="polite">Toca una temporada para consultar su resultado.</div><div class="vm152ChartBtns"><button type="button" class="vm152Jump" data-vm152-jump="first" aria-label="Ir a primera temporada">◀ T${rows[0].season}</button><button type="button" class="vm152Jump" data-vm152-jump="last" aria-label="Ir a última temporada">T${rows.at(-1).season} ▶</button></div></div>
+ return `<div class="vm152SeasonChart" data-vm152-team="${id}"><div class="vm152ChartHead"><div class="vm152Picked" aria-live="polite">Toca una temporada para consultar su resultado.</div><div class="vm152ChartBtns"><button type="button" class="vm152Jump" data-vm152-jump="first" aria-label="Ir a primera temporada">← T${rows[0].season}</button><button type="button" class="vm152Jump" data-vm152-jump="last" aria-label="Ir a última temporada">T${rows.at(-1).season} →</button></div></div>
  <div class="vm152Legend"><span><i class="vm152Swatch" style="background:${VM152_COLORS.d1}"></i>Primera</span><span><i class="vm152Swatch" style="background:${VM152_COLORS.d2}"></i>Segunda</span><span><i class="vm152Swatch" style="background:${VM152_COLORS.champion}"></i>Campeón Liga</span><span><i class="vm152Swatch" style="background:${VM152_COLORS.cupWinner}"></i>Derecha verde: Copa</span><span><i class="vm152Swatch" style="background:${VM152_COLORS.cupRunner}"></i>Derecha morada: finalista</span></div>
  <div class="vm152Scroll" tabindex="0" aria-label="Trayectoria por años: desliza horizontalmente para recorrer las temporadas"><div class="vm152Track">${cols}</div></div>
- <div class="vm152ChartHint">Desliza hacia los lados y toca una barra para ver el año, la posición y el rival de Copa. Izquierda: Liga. Derecha: Copa (verde campeón, morado finalista, gris sin final).</div></div>`;
+ <div class="vm152ChartHint">Desliza hacia los lados y toca una barra para ver el año, la posición y el rival de Copa. Izquierda: posición en Liga. Derecha: Copa, con escala independiente (verde campeón, morado finalista, gris sin final).</div></div>`;
 }
 function vm152SeasonDetail(row){
  const h=vm15Seasons().find(x=>x.season===row.season);
@@ -2974,6 +3036,17 @@ window.LeagueForgeVM.vm152Test=function(){
 const FS2_VIEWS=['dashboard','league','tables','cup','teams','players','stats','market','history','records','hof','setup'];
 const FS2_LABELS=['Inicio','Liga','Clasificaciones','Copa','Clubes','Jugadores','Rendimiento','Mercado','Temporadas','Récords','Salón de la fama','Configuración'];
 function fs2Index(){return Math.max(0,FS2_VIEWS.indexOf($('.view.active')?.id))}
+function fs2EnhanceHistory(t){
+ const root=$('#clubProfile .vm152SeasonChart'),rows=vm15ClubRows(t.id);if(!root||!rows.length)return;
+ const bars=[...root.querySelectorAll('.vm152SeasonCol')],head=root.querySelector('.vm152ChartHead'),scroll=root.querySelector('.vm152Scroll'),first=root.querySelector('[data-vm152-jump=first]');
+ const range=document.createElement('div');range.className='fs2-range';range.innerHTML='<button type="button" class="btn" aria-pressed="false" data-fs2-range="10">Últimas 10</button><button type="button" class="btn" aria-pressed="false" data-fs2-range="all">Toda la historia</button>';
+ const summary=document.createElement('div');summary.className='fs2-range-summary';summary.setAttribute('aria-live','polite');head.after(range,summary);
+ function set(n){const from=n==='10'?Math.max(0,rows.length-10):0,selected=rows.slice(from);bars.forEach((b,i)=>b.hidden=i<from);range.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fs2Range===n)));summary.innerHTML='<span><strong>'+selected.filter(x=>x.champion).length+'</strong>Ligas</span><span><strong>'+selected.filter(x=>x.cupWinner).length+'</strong>Copas</span><span><strong>'+selected.filter(x=>x.div==='d1').length+'/'+selected.length+'</strong>En Primera</span>';first.disabled=from>0;bars.at(-1).click();scroll.scrollLeft=scroll.scrollWidth;}
+ range.addEventListener('click',e=>{const btn=e.target.closest('[data-fs2-range]');if(btn)set(btn.dataset.fs2Range)});
+ set(rows.length>10?'10':'all');
+}
+const fs2HistoryProfile=renderClubProfile;renderClubProfile=function(t){fs2HistoryProfile(t);if(t)fs2EnhanceHistory(t)};
+
 let fs2SquadEdit=false;
 const fs2Fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function fs2FilterClubs(){const q=fs2Fold($('#fs2-club-search').value),division=$('#fs2-club-div').value;let n=0;$$('#clubPicker .clubTile').forEach(b=>{b.hidden=!(fs2Fold(b.textContent).includes(q)&&(!division||b.textContent.includes(division)));if(!b.hidden)n++});$('#fs2-club-count').textContent=n+' de '+(world?.teams?.length||0)+' clubes';}
@@ -3001,7 +3074,7 @@ function fs2ReplaceAction(id,action){const original=$(id);const next=original.cl
 fs2ReplaceAction('#quickStart',()=>{if(!fs2BootReady||world)return;if(activeTeams().length<6)teams.forEach(t=>t.active=true);createWorld()});
 fs2ReplaceAction('#createWorld',()=>{if(!fs2BootReady)return;if(world&&!confirm('Crear otro universo reemplaza la partida actual de FutbolSim 2. Exporta una copia desde Historia antes de continuar. ¿Crear un universo nuevo?'))return;createWorld()});
 
-function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.3':'DINASTÍAS · 1.3';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
+function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.4':'DINASTÍAS · 1.4';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
 const fs2Switch=switchView;switchView=function(v){fs2Switch(v);fs2Sync()};
 function fs2Move(d){const i=fs2Index()+d;if(i<0||i>=FS2_VIEWS.length)return;vmGo(FS2_VIEWS[i]);fs2Sync()}
 $('#fs2-prev').onclick=()=>fs2Move(-1);$('#fs2-next').onclick=()=>fs2Move(1);
