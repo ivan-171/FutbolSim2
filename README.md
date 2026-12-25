@@ -1,4 +1,4 @@
-# FutbolSim 2
+# FutbolSim 2 · v2.0
 Juego independiente basado en FutbolSim (origen 191c907d1894b55514b988d07b114ae85e8605ce). La partida, IndexedDB y caché se aíslan; para transferir progreso exporta tu JSON desde el original e impórtalo deliberadamente aquí. Nunca se carga la partida del original de forma automática. No hay nuevas imágenes. El archivo principal es index.html, con el motor y la interfaz integrados. 
 
 ## 1.0 — navegación y trayectoria
