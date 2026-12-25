@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="FutbolSim 2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>FutbolSim 2 · 1.5</title>
+<title>FutbolSim 2 · 1.6</title>
 <style>
 :root{
  --bg:#08101d;--panel:#111c31;--panel2:#16243d;--line:#273a5d;--text:#f4f7ff;--muted:#91a5c5;
@@ -598,12 +598,68 @@ html{scroll-behavior:auto;scroll-padding-top:calc(60px + var(--safe-t));scroll-p
 .lastResults{background:transparent;border:0;border-top:2px solid #536449;border-radius:0;padding:9px 0}
 .resultCompact{border-bottom-color:#536449;grid-template-columns:minmax(0,1fr) minmax(58px,auto) minmax(0,1fr);gap:5px}
 .resultCompact .diceMini{grid-column:1/-1;font-size:10px;text-align:center}
+/* FS2 1.6 — editorial match programme. Fonts bundled, no network dependency. */
+@font-face{font-family:FS-Display;src:url('./BarlowCondensed-Bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:FS-Text;src:url('./IBM-Plex-Sans.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:FS-Text;src:url('./IBM-Plex-Sans-Bold.woff') format('woff');font-weight:700;font-display:swap}
+html,body{font-family:FS-Text,Arial,sans-serif;background:#141914;color:#f2efe3;}
+:root{--accent:#ecdd9a;--text:#f2efe3;--muted:#b5c3af;--line:#455447;}
+.brand{font-family:FS-Display,"Arial Narrow",sans-serif;font-size:26px;font-weight:700;letter-spacing:.045em}
+.brand:before{content:'FS';font-family:FS-Display;font-size:21px;font-weight:700;background:#e6d79d;color:#232628;width:28px;height:31px;letter-spacing:0}
+.brand small{font-family:FS-Text,Arial,sans-serif;font-size:10px}
+header{background:#121811;border-bottom:1px solid #495748}
+.hero h1,.focusTitle,.kpi,.revealNumber,.fixtureResult,.resultCompact .rscore{font-family:FS-Display,"Arial Narrow",sans-serif!important;font-weight:700!important;letter-spacing:.015em}
+.hero h1{font-size:35px;line-height:1;text-transform:uppercase;margin-bottom:5px}
+.focusTitle{font-size:30px!important;text-transform:uppercase;line-height:1.04}
+.fs2-navrow{font-family:FS-Text,sans-serif;font-size:11px;color:#b5c3af;}
+.fs2-navrow strong{font-family:FS-Display,sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.035em;}
+.vm-tab{font-family:FS-Text,sans-serif;font-size:10px;font-weight:700}
+.fs2-issue{background:#eadfb4;color:#20291e;margin-bottom:0;border-bottom:4px solid #b69046;padding:12px 12px 10px}
+.fs2-issue[hidden]{display:none}
+.fs2-issue-eyebrow{display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.095em;border-bottom:1px solid #8a8e68;padding-bottom:7px;gap:6px}
+.fs2-issue-front{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:11px;padding:9px 0}
+.fs2-issue-front>strong{font-family:FS-Display,sans-serif;font-size:92px;line-height:.75;letter-spacing:-.02em;color:#283528;font-variant-numeric:tabular-nums;}
+.fs2-issue-front h2{font-family:FS-Display,sans-serif;font-size:28px;text-transform:uppercase;line-height:.92;margin:3px 0 5px;overflow-wrap:anywhere}
+.fs2-season-label{font-size:11px;font-weight:700;letter-spacing:.16em}
+#fs2-issue-status{display:block;font-size:11px}
+.fs2-issue-meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #8a8e68;padding-top:5px;gap:8px}
+.fs2-issue-meter span{font-size:10px;font-weight:700;display:block;}
+.fs2-issue-meter b{display:block;font-family:FS-Display;font-size:21px;font-weight:700;line-height:.95}
+.fs2-return{margin:0;padding:8px 8px 10px;border:0;background:#242f21;color:#c1cdb8;font-size:11px}
+.fs2-return strong{font-size:12px;color:#e4e6d0;}
+#dashboard.fs2-in-season>.hero{display:none;}
+#dashboard.fs2-in-season .dashboardFocus{margin-top:0;}
+#dashboard .focusPanel{padding:15px 11px;background:#1a2e20;border-left:0;border-top:0}
+#dashboard .focusPanel:after{display:none}
+#dashboard .focusPanel .focusEyebrow{color:#c6d3b9;font-size:10px;letter-spacing:.14em}
+#dashboard .focusPanel .focusSub{max-width:34ch;font-size:12px;}
+#dashboard .focusPanel .focusActions{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;}
+#dashboard .focusPanel .focusActions .btn:first-child{background:#ecdd9a;color:#20291e;font-weight:700}
+#dashboard .focusPanel .focusActions .btn:last-child{border:1px solid #65715e;background:transparent}
+#dashboard .dashboardFocus>.card{background:transparent;padding:10px 0;border-top:1px solid #536449;}
+#dashboard .dashboardFocus>.card>.label{font-family:FS-Display,sans-serif;font-size:22px;letter-spacing:.03em;color:#eadfb4}
+#dashboard .miniStand{gap:0}
+#dashboard .miniStandRow{padding:7px 4px;min-height:33px;}
+#dashboard .miniStandRow strong,#dashboard .miniStandRow b{font-variant-numeric:tabular-nums}
+#dashboard .g4{padding-top:0;border-top:2px solid #65715e;background:#1a2419}
+#dashboard .g4 .kpi{font-size:26px}
+.card h3,.roundtitle{font-family:FS-Display,sans-serif;font-size:21px;letter-spacing:.045em;line-height:1.05;font-weight:700}
+.btn,.tab,.vm-more-item{font-family:FS-Text,Arial,sans-serif;font-weight:700;letter-spacing:0}
+.btn.primary,.tab.active{background:#ecdd9a;color:#20291e}
+.fs2-match-clock b{font-family:FS-Display,sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.03em}
+.fs2-match-clock small{font-size:10px}
+.revealClub{font-family:FS-Display,sans-serif;font-size:22px;line-height:1;}
+.match .home b,.match .away b{font-size:13px;font-weight:700}
+.fixtureResult{font-size:29px!important;letter-spacing:.02em}
+#players .playerrow.fs2-readonly>.fs2-player-rating{font-family:FS-Display,sans-serif;font-size:29px;}
+.fs2-range-summary strong{font-family:FS-Display,sans-serif;font-size:23px}
+@media(max-width:350px){.brand{font-size:23px}.brand small{font-size:9px}.fs2-issue-front{grid-template-columns:60px minmax(0,1fr);gap:9px}.fs2-issue-front>strong{font-size:73px}.fs2-issue-front h2{font-size:25px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.5</small></div>
+ <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.6</small></div>
  <div class="headstats"><div class="hstat">Temporada <b id="hSeason">1</b></div><div class="hstat">Fase <b id="hPhase">Preparación</b></div><div class="hstat">Modo <b id="hMode">Valoraciones</b></div><div class="hstat">Autosave <b id="autosaveState">—</b></div></div>
 </header>
 <main>
@@ -648,7 +704,7 @@ html{scroll-behavior:auto;scroll-padding-top:calc(60px + var(--safe-t));scroll-p
 </div>
 
 
-<div id="dashboard" class="view active">
+<div id="dashboard" class="view active"><div id="fs2-season-masthead" class="fs2-issue" hidden><div class="fs2-issue-eyebrow"><span>FUTBOLSIM / UNIVERSO</span><span id="fs2-edition">EDICIÓN 01</span></div><div class="fs2-issue-front"><strong id="fs2-issue-num">01</strong><div><span class="fs2-season-label">TEMPORADA</span><h2 id="fs2-issue-universe"></h2><span id="fs2-issue-status"></span></div></div><div class="fs2-issue-meter" id="fs2-issue-meter"></div></div>
  <div class="hero"><div><h1 id="fs2-home-title">Tu universo de fútbol</h1><p id="fs2-home-sub">Crea una liga y mira cómo evoluciona con el paso de los años.</p></div><div class="actions"><button class="btn primary" id="quickStart">Crear universo rápido</button></div></div>
  <div id="fs2-return" class="fs2-return" hidden></div><div class="dashboardFocus">
   <div class="focusPanel">
@@ -3108,8 +3164,14 @@ $('#fs2-edit-squad').onclick=()=>{fs2SquadEdit=!fs2SquadEdit;renderPlayers()};
 ['#playerSearch','#playerPosFilter','#playerStatusFilter','#playerSort','#playerTeamSelect'].forEach(sel=>$(sel)?.addEventListener(sel==='#playerSearch'?'input':'change',fs2SquadCards));
 $('#fs2-reset-filters').onclick=()=>{$('#playerSearch').value='';$('#playerPosFilter').value='';$('#playerStatusFilter').value='';$('#playerSort').value='pos';renderPlayers()};
 
+function fs2Programme(){
+ const w=world,m=$('#fs2-season-masthead'),dash=$('#dashboard');m.hidden=!w;dash.classList.toggle('fs2-in-season',!!w);if(!w)return;
+ const number=String(w.season.no).padStart(2,'0');$('#fs2-edition').textContent='EDICIÓN '+number;$('#fs2-issue-num').textContent=number;$('#fs2-issue-universe').textContent=w.name||'Federación';$('#fs2-issue-status').textContent=w.phase==='market'?'MERCADO DE VERANO':'CAMPEONATO EN JUEGO';
+ const meter=$('#fs2-issue-meter');meter.replaceChildren();for(const [key,value] of [['PRIMERA',divisionRound('d1')+'/'+divisionSchedule('d1').length],['SEGUNDA',divisionRound('d2')+'/'+divisionSchedule('d2').length],['COPA',w.season.cup.finished?'FINAL':cupRoundName(w.season.cup.currentPairs.length*2)]]){const e=document.createElement('span'),b=document.createElement('b');e.textContent=key;b.textContent=value;e.appendChild(b);meter.appendChild(e)}
+}
+
 let fs2BootReady=false;
-function fs2HomeSync(){
+function fs2HomeSync(){fs2Programme();
  const exists=!!world, quick=$('#quickStart'), create=$('#createWorld'),isHome=$('.view.active')?.id==='dashboard';
  quick.hidden=exists;quick.disabled=!fs2BootReady;create.disabled=!fs2BootReady;create.textContent=exists?'Crear otro universo…':'Crear universo';
  const title=$('#fs2-home-title'),sub=$('#fs2-home-sub'),banner=$('#fs2-return');
@@ -3124,7 +3186,7 @@ function fs2ReplaceAction(id,action){const original=$(id);const next=original.cl
 fs2ReplaceAction('#quickStart',()=>{if(!fs2BootReady||world)return;if(activeTeams().length<6)teams.forEach(t=>t.active=true);createWorld()});
 fs2ReplaceAction('#createWorld',()=>{if(!fs2BootReady)return;if(world&&!confirm('Crear otro universo reemplaza la partida actual de FutbolSim 2. Exporta una copia desde Historia antes de continuar. ¿Crear un universo nuevo?'))return;createWorld()});
 
-function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.5':'DINASTÍAS · 1.5';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
+function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.6':'DINASTÍAS · 1.6';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
 const fs2Switch=switchView;switchView=function(v){fs2Switch(v);fs2Sync()};
 function fs2Move(d){const i=fs2Index()+d;if(i<0||i>=FS2_VIEWS.length)return;vmGo(FS2_VIEWS[i]);fs2Sync()}
 $('#fs2-prev').onclick=()=>fs2Move(-1);$('#fs2-next').onclick=()=>fs2Move(1);

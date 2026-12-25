@@ -7,7 +7,7 @@ with sync_playwright() as p:
   c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True)
   page=c.new_page();page.set_default_timeout(5000);errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
   page.goto('http://127.0.0.1:8765/');page.wait_for_timeout(300)
-  assert page.locator('#fs2-location').inner_text().startswith('Inicio')
+  assert page.locator('#fs2-location').inner_text().lower().startswith('inicio')
   page.locator('#fs2-next').click(); assert page.locator('.view.active').get_attribute('id')=='league'
   # Native CDP touch gestures over the navigation label; no button involved.
   sess=c.new_cdp_session(page)

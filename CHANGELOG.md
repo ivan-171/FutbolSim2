@@ -22,3 +22,7 @@ QA: 142/142 motor, cuatro tamaños; temporada completa, guardado/recarga, clubes
 ## 1.5
 Jornadas y eliminatorias rediseñadas con franja de progreso de las tres competiciones, acceso inmediato a Primera/Segunda/Copa, marcador de resultado y lista compacta al estilo retransmisión, botones de simulación de 44px. Quitado un separador decorativo que interceptaba pulsaciones en algunos partidos; ahora no puede bloquear el botón. Sin cambios de reglas.
 QA: motor 142/142, cuatro tamaños; en dos móviles emulados se jugó un partido de Liga y otro de Copa desde la lista, se verificó el resultado y la navegación entre divisiones, y se completó el ciclo a T2 con recarga.
+
+## 1.6
+Rediseño de composición real: portada editorial de temporada, número grande, marcador de Primera/Segunda/Copa, último campeón, un único objetivo siguiente. Fuentes Barlow Condensed e IBM Plex Sans incluidas localmente con licencia OFL; jerarquía tipográfica deportiva y tablas con separadores, sin imágenes nuevas ni dependencias de red. Conserva navegación y lógica.
+QA: 142/142 motor, cuatro tamaños, fuentes locales cargadas y disponibles offline, temporada completa y restauración en navegador, partido de Liga/Copa y navegación entre divisiones.
