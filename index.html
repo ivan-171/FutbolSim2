@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="FutbolSim 2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>FutbolSim 2 · 1.2</title>
+<title>FutbolSim 2 · 1.3</title>
 <style>
 :root{
  --bg:#08101d;--panel:#111c31;--panel2:#16243d;--line:#273a5d;--text:#f4f7ff;--muted:#91a5c5;
@@ -479,12 +479,29 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #dashboard .focusTitle{font-size:clamp(23px,6.6vw,32px)}
 #dashboard .focusActions{margin-top:14px}
 #dashboard .focusActions .btn:first-child{min-height:48px}
+/* FS2 1.3 - club and squad scouting */
+.editorToolbar{background:#1b2c20;border-color:#446449;border-radius:4px}.editorToolbar .filters select{font-size:14px!important}.editorToolbar .badge{background:#17251a;border-color:#58735c}
+.fs2-clubcontrols,.fs2-squadtools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 10px}
+.fs2-clubcontrols input,.fs2-clubcontrols select{min-width:0;width:100%;margin:0}
+#clubPicker{scrollbar-color:#719374 #162219}
+#clubPicker .clubTile[hidden]{display:none!important}
+#fs2-club-count{margin-bottom:9px}
+.clubTile{background:#1c3023;border-color:#446449;border-radius:4px}
+.clubTile.active{border:2px solid #dbe7a4;background:#344a30}
+.fs2-club-profile-squad{width:100%;margin-top:9px}
+#players .playerrow.fs2-readonly{display:grid!important;grid-template-columns:minmax(0,1fr) 55px 45px!important;align-items:center;gap:5px;border-radius:4px;background:#1a2e20;border-color:#3a5140;padding:10px 8px}
+#players .playerrow.fs2-readonly>.fs2-player-name{grid-column:1;min-width:0;overflow-wrap:anywhere;font-weight:800}
+#players .playerrow.fs2-readonly>.fs2-player-rating{grid-column:2;grid-row:1;text-align:right;font-size:23px;font-weight:900;color:#dbe7a4}
+#players .playerrow.fs2-readonly>.fs2-player-pos{grid-column:3;grid-row:1;text-align:center;border-left:1px solid #536449;font-size:12px;color:#c5d6c3}
+#players .playerrow.fs2-readonly>.fs2-player-info{grid-column:1/-1;color:#b9cbbd;font-size:11px;line-height:1.55}
+#players .playerrow.fs2-readonly>input,#players .playerrow.fs2-readonly>select,#players .playerrow.fs2-readonly>span:not([class^=fs2-]){display:none!important}
+#players .playerrow:not(.fs2-readonly)>.fs2-player-name,#players .playerrow:not(.fs2-readonly)>.fs2-player-rating,#players .playerrow:not(.fs2-readonly)>.fs2-player-pos,#players .playerrow:not(.fs2-readonly)>.fs2-player-info{display:none}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.2</small></div>
+ <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.3</small></div>
  <div class="headstats"><div class="hstat">Temporada <b id="hSeason">1</b></div><div class="hstat">Fase <b id="hPhase">Preparación</b></div><div class="hstat">Modo <b id="hMode">Valoraciones</b></div><div class="hstat">Autosave <b id="autosaveState">—</b></div></div>
 </header>
 <main>
@@ -558,7 +575,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
  </div>
  <div id="clubBrowser" class="clubBrowser">
    <div class="editorToolbar"><div><b>Ficha de club</b><div class="muted tiny">Selecciona un escudo para explorar su historia completa.</div></div><select id="clubProfileSelect" style="width:auto;margin:0;min-width:220px"></select></div>
-   <div id="clubPicker" class="clubPicker"></div>
+   <div class="fs2-clubcontrols"><input id="fs2-club-search" placeholder="Buscar club…" aria-label="Buscar club"><select id="fs2-club-div" aria-label="Filtrar división"><option value="">Todas las divisiones</option><option>Primera</option><option>Segunda</option></select></div><div id="clubPicker" class="clubPicker"></div><div id="fs2-club-count" class="muted small" aria-live="polite"></div>
    <div id="clubProfile"></div>
  </div>
 </div>
@@ -567,7 +584,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
  <div class="hero"><div><h1>Plantillas</h1><p>Edita nombres y atributos; lesiones, edad y carrera sí afectan a la simulación.</p></div><div class="actions"><select id="playerTeamSelect" style="width:auto;margin:0;min-width:190px"></select><button class="btn" id="addPlayer">+ Crear jugador</button></div></div>
  <div class="editorToolbar"><div class="filters"><input id="playerSearch" placeholder="Buscar jugador…" aria-label="Buscar jugador"><select id="playerPosFilter"><option value="">Todas las posiciones</option><option>POR</option><option>DEF</option><option>MED</option><option>DEL</option></select><select id="playerStatusFilter"><option value="">Todos</option><option value="fit">Disponibles</option><option value="injured">Lesionados</option></select><select id="playerSort"><option value="pos">Orden: posición</option><option value="ovr">OVR ↓</option><option value="age">Edad ↑</option><option value="goals">Goles ↓</option></select></div><span class="badge" id="playerFilterCount">—</span></div>
  <div class="card">
-   <div id="squadSummary" class="small muted" style="margin-bottom:10px"></div>
+   <div id="squadSummary" class="small muted" style="margin-bottom:10px"></div><div class="fs2-squadtools"><button id="fs2-edit-squad" type="button" class="btn" aria-pressed="false">Editar plantilla</button><button type="button" class="btn" id="fs2-reset-filters">Limpiar filtros</button></div>
    <div class="playerrow label"><span>Nombre</span><span>Pos</span><span>Edad</span><span>OVR</span><span>Estado</span><span>Goles</span><span>Asist.</span><span>Valor</span></div>
    <div id="playerList"></div>
  </div>
@@ -2957,6 +2974,17 @@ window.LeagueForgeVM.vm152Test=function(){
 const FS2_VIEWS=['dashboard','league','tables','cup','teams','players','stats','market','history','records','hof','setup'];
 const FS2_LABELS=['Inicio','Liga','Clasificaciones','Copa','Clubes','Jugadores','Rendimiento','Mercado','Temporadas','Récords','Salón de la fama','Configuración'];
 function fs2Index(){return Math.max(0,FS2_VIEWS.indexOf($('.view.active')?.id))}
+let fs2SquadEdit=false;
+const fs2Fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function fs2FilterClubs(){const q=fs2Fold($('#fs2-club-search').value),division=$('#fs2-club-div').value;let n=0;$$('#clubPicker .clubTile').forEach(b=>{b.hidden=!(fs2Fold(b.textContent).includes(q)&&(!division||b.textContent.includes(division)));if(!b.hidden)n++});$('#fs2-club-count').textContent=n+' de '+(world?.teams?.length||0)+' clubes';}
+$('#fs2-club-search').addEventListener('input',fs2FilterClubs);$('#fs2-club-div').addEventListener('change',fs2FilterClubs);
+const fs2OldClubs=renderClubBrowser;renderClubBrowser=function(){fs2OldClubs();if(!world)return;fs2FilterClubs();const h=$('#clubProfile .clubProfileHead');if(h){let b=document.createElement('button');b.type='button';b.className='btn fs2-club-profile-squad';b.textContent='Ver plantilla de este club ›';b.onclick=()=>{fs2SquadEdit=false;vmGo('players');$('#playerTeamSelect').value=String(clubProfileId);$('#playerSearch').value='';$('#playerPosFilter').value='';$('#playerStatusFilter').value='';renderPlayers()};h.after(b)}};
+function fs2SquadCards(){const btn=$('#fs2-edit-squad');btn.setAttribute('aria-pressed',String(fs2SquadEdit));btn.textContent=fs2SquadEdit?'Terminar edición':'Editar plantilla';$$('#playerList .playerrow').forEach(row=>{const pn=row.querySelector('.pn'),pp=row.querySelector('.pp'),pa=row.querySelector('.pa'),po=row.querySelector('.po');if(!pn||!pp||!pa||!po)return;row.classList.toggle('fs2-readonly',!fs2SquadEdit);pn.setAttribute('aria-label','Nombre');pp.setAttribute('aria-label','Posición');pa.setAttribute('aria-label','Edad');po.setAttribute('aria-label','Valoración');if(row.querySelector('.fs2-player-name'))return;for(const [cls,t] of [['name',pn.value],['rating',po.value],['pos',pp.value],['info',pa.value+' años · '+Array.from(row.children).filter(x=>x.tagName==='SPAN').map((x,i)=>i===1?x.textContent+' G':i===2?x.textContent+' A':x.textContent).join(' · ')]]){let el=document.createElement('span');el.className='fs2-player-'+cls;el.textContent=t;row.append(el)}});}
+const fs2OldPlayers=renderPlayers;renderPlayers=function(){fs2OldPlayers();fs2SquadCards()};
+$('#fs2-edit-squad').onclick=()=>{fs2SquadEdit=!fs2SquadEdit;renderPlayers()};
+['#playerSearch','#playerPosFilter','#playerStatusFilter','#playerSort','#playerTeamSelect'].forEach(sel=>$(sel)?.addEventListener(sel==='#playerSearch'?'input':'change',fs2SquadCards));
+$('#fs2-reset-filters').onclick=()=>{$('#playerSearch').value='';$('#playerPosFilter').value='';$('#playerStatusFilter').value='';$('#playerSort').value='pos';renderPlayers()};
+
 let fs2BootReady=false;
 function fs2HomeSync(){
  const exists=!!world, quick=$('#quickStart'), create=$('#createWorld'),isHome=$('.view.active')?.id==='dashboard';
@@ -2973,7 +3001,7 @@ function fs2ReplaceAction(id,action){const original=$(id);const next=original.cl
 fs2ReplaceAction('#quickStart',()=>{if(!fs2BootReady||world)return;if(activeTeams().length<6)teams.forEach(t=>t.active=true);createWorld()});
 fs2ReplaceAction('#createWorld',()=>{if(!fs2BootReady)return;if(world&&!confirm('Crear otro universo reemplaza la partida actual de FutbolSim 2. Exporta una copia desde Historia antes de continuar. ¿Crear un universo nuevo?'))return;createWorld()});
 
-function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.2':'DINASTÍAS · 1.2';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
+function fs2Sync(){const i=fs2Index();fs2HomeSync();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.3':'DINASTÍAS · 1.3';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
 const fs2Switch=switchView;switchView=function(v){fs2Switch(v);fs2Sync()};
 function fs2Move(d){const i=fs2Index()+d;if(i<0||i>=FS2_VIEWS.length)return;vmGo(FS2_VIEWS[i]);fs2Sync()}
 $('#fs2-prev').onclick=()=>fs2Move(-1);$('#fs2-next').onclick=()=>fs2Move(1);
