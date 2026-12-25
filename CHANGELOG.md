@@ -18,3 +18,7 @@ QA: 142/142 motor, cuatro tamaños; flujo de filtros, club → plantilla, edici�
 ## 1.4
 Gráfico de trayectoria con escalas separadas de Liga y Copa, últimas diez temporadas o historial completo y recuento de títulos/Primera en el periodo. Rediseño orientado a videojuego de gestión deportiva: superficies planas, jerarquía tipográfica y datos con líneas de marcador, barra con iconos vectoriales propios, eliminados emojis ornamentales y tarjetas redondeadas. Sin imágenes nuevas.
 QA: 142/142 motor, cuatro tamaños; temporada completa, guardado/recarga, clubes y jugadores, doce temporadas reales (ganador de Copa incluido) y selección de intervalos.
+
+## 1.5
+Jornadas y eliminatorias rediseñadas con franja de progreso de las tres competiciones, acceso inmediato a Primera/Segunda/Copa, marcador de resultado y lista compacta al estilo retransmisión, botones de simulación de 44px. Quitado un separador decorativo que interceptaba pulsaciones en algunos partidos; ahora no puede bloquear el botón. Sin cambios de reglas.
+QA: motor 142/142, cuatro tamaños; en dos móviles emulados se jugó un partido de Liga y otro de Copa desde la lista, se verificó el resultado y la navegación entre divisiones, y se completó el ciclo a T2 con recarga.
