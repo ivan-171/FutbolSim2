@@ -30,3 +30,7 @@ QA: 142/142 motor, cuatro tamaños, fuentes locales cargadas y disponibles offli
 ## 1.7
 Mesa de fichajes: Ofertas, Negociar y Movimientos separados; filtros por jugador/club y capacidad de aceptar, selección de vendedor/comprador/jugador conservada al actualizar, estado cerrado claro y draft/reglas plegables. Diseño tipográfico y cifras con jerarquía, sin duplicar formularios a la vista. No cambia la lógica económica.
 QA: 142/142 motor, cuatro tamaños; mercado cerrado, apertura, búsqueda, persistencia de selección, mercado automático y retorno a T2.
+
+## 1.8
+Expediente individual de jugador, visible desde la plantilla: valoración, edad, posición, potencial, disponibilidad y valor; partidos, goles y asistencias de temporada y carrera; historial de clubes y movimientos realmente registrados. Diseño editorial, lectura independiente del modo de edición y controles accesibles. Sin inventar historial faltante.
+QA: 142/142 motor, cuatro tamaños; apertura/cierre de expediente, datos históricos, filtros y modo edición en dos móviles emulados.
