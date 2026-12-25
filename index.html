@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="FutbolSim 2">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>FutbolSim 2 · 1.0</title>
+<title>FutbolSim 2 · 1.1</title>
 <style>
 :root{
  --bg:#08101d;--panel:#111c31;--panel2:#16243d;--line:#273a5d;--text:#f4f7ff;--muted:#91a5c5;
@@ -422,12 +422,59 @@ input,select{font-size:16px!important;min-height:46px;border-radius:12px}label{f
 .vm152CupHalf{position:static;width:auto;flex:1;height:100%;background:var(--cupColor,#293849);border:0;border-radius:3px 3px 1px 1px;}
 .vm152SeasonCol.selected .vm152Bar{outline:2px solid #f5f1d0;outline-offset:2px}
 @media(max-width:400px){.vm-tab{font-size:10px}.vm-tab .ico{font-size:19px}}
+/* FS2 1.1 | identidad de grada y marcador */
+:root{--bg:#101811;--panel:#19281e;--panel2:#22362a;--line:#3a5140;--text:#f2f1e4;--muted:#a9bdaa;--accent:#dbe7a4;--accent2:#8dd49f;--good:#a1e2a8;--warn:#ffd17a;--bad:#ff9b96;--cup:#e6bdf6;--surface:#141f17;--surface2:#1d3022;--surface3:#2b4230;--pitch:#86c797;--gold:#ffdf80;--purple:#e6bdf6;--radius:6px;--radius-sm:4px;}
+html,body{background:#101811;color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;}
+body{background:#101811}
+header{background:#101b13;border-bottom:1px solid #536449;box-shadow:none}
+.brand{font-family:"Arial Narrow",system-ui,sans-serif;letter-spacing:.025em;font-weight:900}
+.brand:before{background:#dbe7a4;color:#14251a;border-radius:4px;width:32px;height:32px;}
+.card,.commandbar,.focusPanel,.matchdaySpotlight,.round,.match,.transfer{background:#19281e;border:1px solid #3a5140;border-radius:6px;box-shadow:none}
+.card h3,.hero h1{color:#f2f1e4}
+.hero h1,.focusTitle,.kpi{font-family:"Arial Narrow",system-ui,sans-serif;letter-spacing:-.04em;font-weight:900}
+.hero p,.focusSub,.muted,.tiny,.small{color:var(--muted)}
+.focusPanel{background:repeating-linear-gradient(90deg,#203b27 0,#203b27 18%,#25432b 18%,#25432b 36%);border-color:#68805b;isolation:isolate;}
+.focusPanel:after{right:12px;bottom:-75px;width:184px;height:184px;border:2px solid #82927655;pointer-events:none;z-index:-1;}
+.focusEyebrow,.label{color:#bed0ba;font-weight:700}
+.btn,.tab,.vm-more-item{border-radius:4px;background:#293d2d;border:1px solid #54725a;color:#eff4e5;box-shadow:none;font-weight:700;letter-spacing:0;}
+.btn.primary{background:#dbe7a4;color:#14271a;border-color:#e4edbb;box-shadow:none}
+.btn.good{background:#43784c;color:#fff;border-color:#6a9c71}
+.btn.cup{background:#483750;color:#f6e5fa;border-color:#7c5e87}
+.btn.warn{background:#513b27;color:#ffe0a6;border-color:#826244}
+.btn:hover:not(:disabled),.tab:hover{background:#36513b;color:#fff}
+.btn.primary:hover:not(:disabled){background:#e8f0bd;color:#14271a}
+.btn:disabled{opacity:.42}
+input,select{background:#17251a;color:#f2f1e4;border:1px solid #58735c;border-radius:4px}
+.vm-more-sheet{background:#15251b;border-color:#536b52;border-radius:8px;box-shadow:none}
+.vm-more-item span{color:#bfceb8}.vm-more-head{border-bottom:1px solid #536b52;padding-bottom:8px}
+.vm-tabbar{background:#132319;border-top:2px solid #54725a;max-width:100%;height:calc(var(--tab-h) + var(--safe-b));}
+.vm-tab{color:#c8dcca}.vm-tab.active{background:#dbe7a4;color:#14271a}
+.vm-tab.active .ico{transform:none}
+.fs2-navrow{margin-bottom:10px;border-bottom:1px solid #536449}
+.fs2-navrow button{background:#243a29}
+.phaseStep.active:before{background:#dbe7a4;box-shadow:none}.phaseStep.done:before{background:#8dd49f}
+.progress{background:#101811;border-radius:2px}.progress span{background:#dbe7a4;border-radius:2px}
+#dashboard .g4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px}
+#dashboard .g4 .card{padding:10px;min-width:0}
+#dashboard .g4 .kpi{font-size:clamp(16px,5vw,25px);overflow-wrap:anywhere}
+#dashboard .g4 .label{font-size:10px;line-height:1.2}
+#dashboard .g4 .small{font-size:11px;line-height:1.3}
+#league .tabs,#calendar .tabs{background:#101811}
+.tab.active{background:#dbe7a4;color:#14271a}
+.vm-standing-row{border-color:#46604b;background:#1a2c20}
+.vm-standing-row:nth-child(even){background:#223528}.vm-standing-row .pts{color:#dbe7a4}
+.vm152SeasonChart,.vm15Panel{border-color:#3a5140;background:#19281e}
+.vm152ChartHint{color:#b4c5b4}
+.vm-install-card{background:#1b2c20;border-color:#638167;border-radius:6px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffdf80;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="brand"><span>FUTBOLSIM 2</span> <small>DINASTÍAS · 1.0</small></div>
+ <div class="brand"><span>FUTBOLSIM 2</span> <small id="fs2-brand-season">DINASTÍAS · 1.1</small></div>
  <div class="headstats"><div class="hstat">Temporada <b id="hSeason">1</b></div><div class="hstat">Fase <b id="hPhase">Preparación</b></div><div class="hstat">Modo <b id="hMode">Valoraciones</b></div><div class="hstat">Autosave <b id="autosaveState">—</b></div></div>
 </header>
 <main>
@@ -2900,7 +2947,7 @@ window.LeagueForgeVM.vm152Test=function(){
 const FS2_VIEWS=['dashboard','league','tables','cup','teams','players','stats','market','history','records','hof','setup'];
 const FS2_LABELS=['Inicio','Liga','Clasificaciones','Copa','Clubes','Jugadores','Rendimiento','Mercado','Temporadas','Récords','Salón de la fama','Configuración'];
 function fs2Index(){return Math.max(0,FS2_VIEWS.indexOf($('.view.active')?.id))}
-function fs2Sync(){const i=fs2Index();$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
+function fs2Sync(){const i=fs2Index();const brand=$('#fs2-brand-season');if(brand)brand.textContent=world?'T'+world.season.no+' · 1.1':'DINASTÍAS · 1.1';$('#fs2-location').textContent=FS2_LABELS[i]+' · '+(i+1)+'/'+FS2_VIEWS.length;$('#fs2-prev').disabled=i===0;$('#fs2-next').disabled=i===FS2_VIEWS.length-1;vmSetActiveTab(FS2_VIEWS[i]);$$('.vm-tab[data-vm-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.vmView===FS2_VIEWS[i]?'page':'false'));}
 const fs2Switch=switchView;switchView=function(v){fs2Switch(v);fs2Sync()};
 function fs2Move(d){const i=fs2Index()+d;if(i<0||i>=FS2_VIEWS.length)return;vmGo(FS2_VIEWS[i]);fs2Sync()}
 $('#fs2-prev').onclick=()=>fs2Move(-1);$('#fs2-next').onclick=()=>fs2Move(1);
@@ -2909,7 +2956,7 @@ function fs2GestureBlocked(el){for(let n=el;n&&n!==$('.content');n=n.parentEleme
 $('.content').addEventListener('touchstart',e=>{fs2Start=null;if(e.touches.length!==1||fs2GestureBlocked(e.target)||$('#vmMoreBackdrop').classList.contains('open'))return;const t=e.touches[0];if(t.clientX<22||t.clientX>innerWidth-22)return;fs2Start={x:t.clientX,y:t.clientY,t:performance.now()}},{passive:true});
 $('.content').addEventListener('touchcancel',()=>fs2Start=null,{passive:true});
 $('.content').addEventListener('touchend',e=>{if(!fs2Start)return;const start=fs2Start;fs2Start=null;const t=e.changedTouches[0];if(!t||e.touches.length)return;const dx=t.clientX-start.x,dy=t.clientY-start.y;if(Math.abs(dx)>=65&&Math.abs(dx)>Math.abs(dy)*1.6&&performance.now()-start.t<950){fs2Move(dx<0?1:-1);}},{passive:true});
-fs2Sync();
+const fs2RenderAll=renderAll;renderAll=function(){fs2RenderAll();fs2Sync()};fs2Sync();
 window.FutbolSim2={go:vmGo, chart:vm152ClubSeasonChart,storageKeys:()=>({db:VM_DB,auto:AUTO_SAVE_KEY})};
 })();
 </script>

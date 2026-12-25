@@ -26,6 +26,7 @@ with sync_playwright() as p:
    page.screenshot(path='qa-home.png')
    result=page.evaluate("""()=>{const v=window.LeagueForgeVM;const keys=['coreTest','balanceTest','draftTest','balance13Test','autosaveTest','vm14Test','vm141Test','vm142Test','vm15Test','vm151Test','vm152Test'];return keys.map(k=>[k,v[k]()])}""")
    open('qa-results.json','w').write(json.dumps(result,ensure_ascii=False,indent=2))
+   assert all(x['ok'] for _,v in result for x in v),result
    print('suites',[(k,type(val).__name__,len(val) if isinstance(val,list) else val.keys() if isinstance(val,dict) else val) for k,val in result])
    # original storage sentinel never touched; new cache cannot delete sibling game cache.
    page.evaluate("""async()=>{localStorage.setItem('leagueforge-universe-autosave-v5','original-sentinel');await caches.open('other-game-sentinel');await navigator.serviceWorker.ready}""")
